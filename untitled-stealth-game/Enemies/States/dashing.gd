@@ -1,11 +1,10 @@
 extends EnemyState
 
 var direction : Vector2
+var dashingTimer : Timer
 
 @export var wait_time : float = 1
 @export var dashing_speed : int = 500 
-
-var dashingTimer : Timer
 
 @export_category("States")
 @export var Idle : State
@@ -23,14 +22,11 @@ func enter_state() -> void:
 	enemy_.navigating = false
 	direction = enemy_.global_position.direction_to(enemy_.target.global_position)
 	enemy_.SPEED = dashing_speed
-	
-	pass
 
 func physics_update(delta: float) -> void:
 	enemy_.velocity = direction * dashing_speed
 	
 	if enemy_.is_on_wall():
-		
 		switch_state.emit(Idle)
 
 func timeout() -> void:

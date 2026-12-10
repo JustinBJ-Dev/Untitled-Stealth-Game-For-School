@@ -1,5 +1,14 @@
 extends EnemyState
 
+var navTimer : Timer
+
+var chaseTime : int = 150
+var chaseWaitTime : int
+var canNotChase : bool = false
+
+var dashTimer : Timer
+var can_dash : bool = false
+
 @export_category("Properties")
 @export var enemy_speed : int = 100
 @export var naviagation_timer_wait_time : float = 0.1
@@ -10,15 +19,6 @@ extends EnemyState
 @export_category("States")
 @export var Idle : State
 @export var Dashing : State
-
-var navTimer : Timer
-
-var chaseTime : int = 150
-var chaseWaitTime : int
-var canNotChase : bool = false
-
-var dashTimer : Timer
-var can_dash : bool = false
 
 func _ready() -> void:
 	navTimer = Timer.new()
@@ -70,7 +70,6 @@ func is_detecting_player() -> void:
 			switch_state.emit(Idle)
 	else:
 		return
-	pass
 
 func handle_path() -> void:
 	enemy_.target = enemy_.player_node

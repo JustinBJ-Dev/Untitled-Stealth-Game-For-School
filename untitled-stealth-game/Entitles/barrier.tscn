@@ -15,9 +15,10 @@ size = Vector2(32, 80)
 polygon = PackedVector2Array(-8, -40, -8, 40, 8, 40, 8, -40)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_p7o00"]
-vertices = PackedVector2Array(54, 30, -54, 30, -54, -30, 54, -30)
+vertices = PackedVector2Array(32, 8, -32, 8, -32, -8, 32, -8)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-64, -40, -64, 40, 64, 40, 64, -40)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-64, -40, -64, 17.637474, -64, 40, 64, 40, 64, -40)])
+agent_radius = 32.0
 
 [node name="Barrier" type="StaticBody2D" unique_id=1555373872 node_paths=PackedStringArray("nav")]
 collision_layer = 8

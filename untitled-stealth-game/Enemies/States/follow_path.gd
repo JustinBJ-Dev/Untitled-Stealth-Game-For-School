@@ -49,9 +49,9 @@ func enter_state() -> void:
 	navTimer.start()
 	enemy_.SPEED = enemy_speed
 	
-	determine_path_on_enter()
+	_determine_path_on_enter()
 
-func determine_path_on_enter() -> void: #If the last position on the path is closer than the closet point, the enemy will go the last position on the graph.
+func _determine_path_on_enter() -> void: #If the last position on the path is closer than the closet point, the enemy will go the last position on the path.
 	if enemy_.global_position.distance_to(pathPosition) >= enemy_.global_position.distance_to(partolPath.get_point_position(partolPath.get_closest_point(enemy_.global_position))):
 		current_point_number = partolPath.get_closest_point(enemy_.global_position)
 		current_point_position = partolPath.get_point_position(current_point_number)
@@ -60,50 +60,54 @@ func determine_path_on_enter() -> void: #If the last position on the path is clo
 
 func physics_update(_delta: float) -> void:
 	
-	is_detecting_player()
+	_is_detecting_player()
 	
-	detect_is_on_path()
-	set_path_position()
-	detect_is_at_point()
+	_detect_is_on_path()
+	_set_path_position()
+	_detect_is_at_point()
 	
 	if onPath != true:
 		enemy_.visual.look_at(enemy_.global_position + enemy_.velocity)
 	if rotating == false:
 		enemy_.visual.look_at(enemy_.global_position + enemy_.velocity)
 
-func detect_is_on_path() -> void: #Detects if the enemy is current on the path
+func _detect_is_on_path() -> void: #Detects if the enemy is current on the path
 	if enemy_.global_position.distance_to(pathPosition) <= 10:
 		onPath = true
 	else:
 		onPath = false
 
-func set_path_position() -> void: #Sets the pathPosition as the current_point_position if the enemy is onPath
+func _set_path_position() -> void: #Sets the pathPosition as the current_point_position if the enemy is onPath
 	if onPath:
 		current_point_position = partolPath.get_point_position(current_point_number)
 		pathPosition = enemy_.global_position
 
-func  detect_is_at_point() -> void: #Detect if the enemy is at a the current point, and sets next point if it is
+func  _detect_is_at_point() -> void: #Detect if the enemy is at a the current point, and sets next point if it is
 	if enemy_.global_position.distance_to(current_point_position) <= 10:
 		current_point_number = next_point_number
 		
 		if onPath:
-			enemy_.navigating = false
-			enemy_.reset_velocity()
-			await  rotate_path()
-			if rotating == false:
-				enemy_.reset_velocity()
-				enemy_.navigating = true
-				rotating = false
+			_onPath_Behavoir()
 		
 		next_point_number = partolPath.get_next_point(current_point_number)
 
-func rotate_path():
+func _onPath_Behavoir() -> void:
+	enemy_.navigating = false
+	enemy_.reset_velocity()
+	await  _rotate_path()
+	if rotating == false:
+		enemy_.reset_velocity()
+		enemy_.navigating = true
+		rotating = false
+
+func _rotate_path():
+	var rotation_threshold : float = 0.5
 	
 	var direction = enemy_.global_position.direction_to(partolPath.get_point_position(current_point_number))
 	direction = direction.angle()
 	var dir_angle = lerp_angle(enemy_.visual.rotation, direction, 1)
 	
-	if abs(dir_angle) - abs(enemy_.visual.rotation) >= 0.5 || abs(dir_angle) - abs(enemy_.visual.rotation) <= -0.5:
+	if abs(dir_angle) - abs(enemy_.visual.rotation) >= rotation_threshold || abs(dir_angle) - abs(enemy_.visual.rotation) <= -rotation_threshold:
 		if rotating == false:
 			rotation_tween = get_tree().create_tween()
 			rotating = true
@@ -117,15 +121,15 @@ func rotate_path():
 		return
 	pass
 
-func heard_sound(sound : Sound) -> void:
+func heard_sound(_sound : Sound) -> void:
 	switch_state.emit(FollowSound)
 	pass
 
 func navTimeout():
-	handle_path()
+	_handle_path()
 	enemy_.set_target()
 
-func handle_path() -> void:
+func _handle_path() -> void:
 	if onPath:
 		target_point.global_position = current_point_position
 	else:
@@ -133,8 +137,8 @@ func handle_path() -> void:
 	
 	enemy_.target = target_point
 
-func is_detecting_player() -> void:
-	if enemy_.is_detecting_player == true:
+func _is_detecting_player() -> void:
+	if enemy_.detecting_player():
 		switch_state.emit(Chasing)
 
 func exit_state() -> void:

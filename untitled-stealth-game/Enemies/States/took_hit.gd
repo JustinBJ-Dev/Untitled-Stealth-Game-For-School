@@ -41,7 +41,7 @@ func disable_collision() -> void:
 func update(delta: float) -> void:
 	enemy_.is_detecting_player = false
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	enemy_.rotation = visual_elements
 	enemy_.reset_velocity()
 

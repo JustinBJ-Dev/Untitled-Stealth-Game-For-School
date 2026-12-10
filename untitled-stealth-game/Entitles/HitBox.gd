@@ -12,7 +12,7 @@ func _ready():
 	attack.attack_damage  = attackDamage
 	area_entered.connect(_on_area_entered)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if disabled == false:
 		for i in get_children():
 			if i is CollisionShape2D:

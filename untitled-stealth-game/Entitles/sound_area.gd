@@ -2,7 +2,7 @@ class_name SoundArea extends Area2D
 
 signal heard_sound (vect)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	for i in get_tree().get_nodes_in_group("soundmaker"):
 		if i is Sound:
 			if !i.emit_sound.is_connected(check_for_sound):

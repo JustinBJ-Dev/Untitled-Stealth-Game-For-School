@@ -14,7 +14,7 @@ var direction : Vector2
 var sound : Sound
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if pickUp_Point == null:
 		pickUp_Point = get_tree().get_first_node_in_group("pick_up_point")
 
@@ -22,6 +22,13 @@ func _physics_process(delta):
 	var collision = move_and_collide(velocity * delta)
 	
 	
+	pickUp_logic()
+	
+	velocity = velocity.lerp(Vector2(0,0), friction)
+	
+	collision_logic(collision)
+
+func pickUp_logic():
 	if pickedUp:
 		if pickUp_Point != null:
 			self.global_transform = pickUp_Point.global_transform
@@ -35,19 +42,18 @@ func _physics_process(delta):
 		else:
 			hitbox.disabled = false
 			pass
-	
-	velocity = velocity.lerp(Vector2(0,0), friction)
-	
+
+func collision_logic(collision):
 	if collision:
 		if !pickedUp:
 			sound = Sound.new()
 			sound.global_position = self.global_position
 			add_sibling(sound)
 		
-		if health >= 0:
-			velocity = velocity.bounce(collision.get_normal())
-		else:
+		if health < 0:
 			queue_free()
+		
+		velocity = velocity.bounce(collision.get_normal())
 
 func throw():
 	direction = Vector2(cos(rotation),sin(rotation)).normalized()

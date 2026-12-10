@@ -6,7 +6,7 @@ var itemPickedUp : bool = false
 var item : Item
 var hasitem : bool = false
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("input_interact"):
 		if itemPickedUp == false:
 			pick_up()

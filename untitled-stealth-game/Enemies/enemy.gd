@@ -1,6 +1,11 @@
 class_name enemy
 extends CharacterBody2D
 
+var is_detecting_player : bool = false
+var navTimer : Timer
+var player_node : player
+var navigating : bool = true
+
 @export_category("Set Up Nodes")
 @export var nav2d : NavigationAgent2D
 @export var partol_path : Partol_Path
@@ -16,12 +21,6 @@ extends CharacterBody2D
 @export var visualRotation : float = 0
 @export var SPEED : int = 100
 
-
-var is_detecting_player : bool = false
-var navTimer : Timer
-var player_node : player
-var navigating : bool = true
-
 func _ready() -> void:
 	visualContainer.global_rotation = deg_to_rad(visualRotation)
 	player_node = get_tree().get_first_node_in_group("player")
@@ -36,7 +35,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func detect_player() -> void:
+	var colliding = []
 	if detectionCast.is_colliding() == true:
+		var collider = detectionCast.get_collider()
+		colliding.append(collider)
 		if detectionCast.get_collider() == player_node:
 			for i in detectionArea.get_overlapping_areas():
 				if i.is_in_group("player") == true:
@@ -45,9 +47,14 @@ func detect_player() -> void:
 					is_detecting_player = false
 		else:
 			is_detecting_player = false
+			#detectionCast.add_exception(collider)
+			#detectionCast.force_raycast_update()
 
 func set_target() -> void:
 		nav2d.target_position = target.global_position
+
+func detecting_player() -> bool:
+	return is_detecting_player
 
 func navigation(_delta) -> void:
 	if navigating == true:
@@ -67,6 +74,6 @@ func reset_velocity() -> void:
 	velocity = velocity * 0
 	pass
 
-func _on_hurt_box_took_hit(hit: Attack) -> void:
+func _on_hurt_box_took_hit(_hit: Attack) -> void:
 	stateMachine.change_state(tookHit_State)
 	pass # Replace with function body.

@@ -21,7 +21,7 @@ radius = 96.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_p7o00"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_p7o00"]
+[sub_resource type="QuadMesh" id="QuadMesh_sk1xi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wew43"]
 radius = 8.0
@@ -44,6 +44,8 @@ visual = NodePath("VisualContainer/Visuals")
 visualContainer = NodePath("VisualContainer")
 stateMachine = NodePath("StateMachine")
 tookHit_State = NodePath("StateMachine/TookHit")
+visualRotation = null
+SPEED = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1860920870]
 shape = SubResource("CircleShape2D_p7o00")
@@ -105,8 +107,9 @@ scale = Vector2(32.5, 8)
 mesh = SubResource("QuadMesh_p7o00")
 
 [node name="Body" type="MeshInstance2D" parent="VisualContainer/Visuals" unique_id=943960601]
+rotation = 0.7853982
 scale = Vector2(32.53629, 32.500008)
-mesh = SubResource("SphereMesh_p7o00")
+mesh = SubResource("QuadMesh_sk1xi")
 
 [node name="PointLight2D" type="PointLight2D" parent="VisualContainer" unique_id=1515697722]
 scale = Vector2(1.9999999, 1.9999999)

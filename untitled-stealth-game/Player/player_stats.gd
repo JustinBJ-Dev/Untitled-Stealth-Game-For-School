@@ -1,9 +1,9 @@
 extends Node
 
-@export var player : player
+@export var player_node : player
 
 func _on_hurt_box_took_hit(hit: Attack) -> void:
-	player._take_damage(hit.attack_damage)
-	if player.playerHealth <= 0:
-		player.die()
+	player_node.take_damage(hit.attack_damage)
+	if player_node.playerHealth <= 0:
+		player_node.die()
 	pass # Replace with function body.

@@ -21,7 +21,7 @@ func enter_state() -> void:
 	player_.playerEnergy = 0
 	pass
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	player_.velocity = direction * dashing_speed
 
 func timeout() -> void:

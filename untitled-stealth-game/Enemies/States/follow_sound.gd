@@ -57,7 +57,7 @@ func physics_update(_delta: float) -> void:
 
 func  detect_is_at_point() -> void:
 	if !at_point:
-		if enemy_.global_position.distance_to(target_point.global_position) <= 64:
+		if (enemy_.global_position.distance_to(target_point.global_position) <= 64) || (enemy_.global_position.distance_to(enemy_.nav2d.get_final_position()) <= 64):
 			enemy_.navigating = false
 			enemy_.reset_velocity()
 			look_around()

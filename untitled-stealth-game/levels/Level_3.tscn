@@ -13,12 +13,12 @@
 [ext_resource type="PackedScene" uid="uid://b5hn5guoojx3x" path="res://Entitles/star.tscn" id="9_qdbm2"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_0rg8l"]
-vertices = PackedVector2Array(360, 344, 384, 344, 384, 360, 360, 360, 360, 624, 24, 624, 24, 24, 360, 24, 552, 88, 576, 88, 576, 104, 552, 104, 552, 536, 576, 536, 576, 552, 552, 552, 552, 624, 472, 624, 472, 360, 472, 344, 448, 360, 448, 344, 472, 24, 552, 24, 1048, 584, 1128, 624, 664, 624, 808, 584, 1048, 152, 1048, 72, 1128, 24, 664, 24, 808, 72, 984, 408, 1048, 488, 808, 488, 872, 408, 664, 88, 808, 152, 664, 552, 640, 552, 640, 536, 664, 536, 872, 232, 664, 104, 640, 104, 640, 88, 984, 232)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 4, 5, 6), PackedInt32Array(0, 3, 6), PackedInt32Array(7, 0, 6), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(15, 16, 17, 18), PackedInt32Array(12, 15, 18), PackedInt32Array(11, 12, 18, 19), PackedInt32Array(18, 20, 21, 19), PackedInt32Array(11, 19, 22, 8), PackedInt32Array(23, 8, 22), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 25), PackedInt32Array(31, 30, 29, 32), PackedInt32Array(33, 34, 35, 36), PackedInt32Array(37, 31, 32, 38), PackedInt32Array(27, 26, 39, 35), PackedInt32Array(39, 40, 41, 42), PackedInt32Array(35, 39, 42), PackedInt32Array(43, 36, 35, 42, 44, 38), PackedInt32Array(44, 45, 46, 37), PackedInt32Array(44, 37, 38), PackedInt32Array(43, 38, 28, 47), PackedInt32Array(47, 28, 25, 34), PackedInt32Array(25, 24, 34), PackedInt32Array(47, 34, 33)])
+vertices = PackedVector2Array(352, 616, 32, 616, 32, 32, 352, 32, 544, 616, 480, 616, 480, 32, 544, 32, 1056, 592, 1120, 616, 672, 616, 800, 592, 1056, 160, 1056, 64, 1120, 32, 672, 32, 800, 64, 992, 416, 1056, 480, 800, 480, 864, 416, 800, 160, 864, 224, 992, 224)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 9), PackedInt32Array(15, 14, 13, 16), PackedInt32Array(17, 18, 19, 20), PackedInt32Array(10, 15, 16, 21), PackedInt32Array(19, 11, 10), PackedInt32Array(19, 10, 21), PackedInt32Array(20, 19, 21, 22), PackedInt32Array(22, 21, 12, 23), PackedInt32Array(23, 12, 9, 18), PackedInt32Array(9, 8, 18), PackedInt32Array(23, 18, 17)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 1160, 0, 1152, 648, 0, 648), PackedVector2Array(600, 536, 600, 552, 616, 552, 616, 536), PackedVector2Array(408, 344, 408, 360, 424, 360, 424, 344), PackedVector2Array(600, 104, 616, 104, 616, 88, 600, 88)])
 source_geometry_mode = 1
 source_geometry_group_name = &"navigation_collision"
-agent_radius = 24.0
+agent_radius = 32.0
 
 [node name="BaseLevel" type="Node2D" unique_id=532202032 node_paths=PackedStringArray("door", "background")]
 script = ExtResource("1_o0juq")

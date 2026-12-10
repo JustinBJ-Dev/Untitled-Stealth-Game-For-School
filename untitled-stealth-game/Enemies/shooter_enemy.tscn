@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dxyt26p3vlbwj"]
+
+[ext_resource type="Script" uid="uid://xieq3na4dp1i" path="res://Enemies/enemy.gd" id="1_djue5"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_p7o00"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_pj23d"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pj23d"]
+radius = 5.0
+height = 14.0
+
+[node name="ShooterEnemy" type="CharacterBody2D" unique_id=735272569]
+script = ExtResource("1_djue5")
+metadata/_custom_type_script = "uid://xieq3na4dp1i"
+
+[node name="VisualContainer" type="Node2D" parent="." unique_id=2091436568]
+
+[node name="Visuals" type="Node2D" parent="VisualContainer" unique_id=491618159]
+
+[node name="Body" type="MeshInstance2D" parent="VisualContainer/Visuals" unique_id=1322266787]
+scale = Vector2(19, 16)
+mesh = SubResource("PrismMesh_p7o00")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="VisualContainer/Visuals" unique_id=920887573]
+modulate = Color(0, 0.43137255, 1, 1)
+position = Vector2(-2.3841858e-07, 4)
+scale = Vector2(10, 8)
+mesh = SubResource("PrismMesh_pj23d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1871489872]
+position = Vector2(0, -3)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_pj23d")

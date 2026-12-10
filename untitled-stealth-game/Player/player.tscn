@@ -62,9 +62,9 @@ Idle = NodePath("../Idle")
 player_ = NodePath("../..")
 metadata/_custom_type_script = "uid://dsf7qrj7tkjvj"
 
-[node name="PlayerStats" type="Node" parent="." unique_id=1283847680 node_paths=PackedStringArray("player")]
+[node name="PlayerStats" type="Node" parent="." unique_id=1283847680 node_paths=PackedStringArray("player_node")]
 script = ExtResource("6_od3ui")
-player = NodePath("..")
+player_node = NodePath("..")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=1614576902]
 

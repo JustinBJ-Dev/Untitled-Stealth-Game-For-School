@@ -8,7 +8,7 @@ func _ready():
 	await  animation_player.animation_finished
 	loading_screen_ready.emit()
 
-func _on_progress_changes(new_value: float) -> void:
+func _on_progress_changes(_new_value: float) -> void:
 	pass
 
 func _on_load_finished() -> void:

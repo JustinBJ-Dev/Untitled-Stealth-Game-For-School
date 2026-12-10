@@ -51,9 +51,9 @@ hitBox = NodePath("Visuals/HitBox")
 shape = SubResource("CircleShape2D_p7o00")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=143890723]
+simplify_path = true
 avoidance_enabled = true
-radius = 64.0
-debug_enabled = true
+radius = 128.0
 
 [node name="StateMachine" type="Node" parent="." unique_id=437612346 node_paths=PackedStringArray("initail_state")]
 script = ExtResource("2_x4eh8")
@@ -156,14 +156,13 @@ position = Vector2(16, 0)
 shape = SubResource("CircleShape2D_wew43")
 
 [node name="visionCone" type="Area2D" parent="Visuals" unique_id=464785541]
-visible = false
 scale = Vector2(0.9999998, 0.9999999)
 collision_layer = 2
 collision_mask = 13
 metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Visuals/visionCone" unique_id=2138071926]
-polygon = PackedVector2Array(240.00006, -104.000015, 24.000006, -24.000004, 0, -56.000008, -24.000006, 0, 0, 56.000008, 24.000006, 24.000004, 232.00006, 104.000015, 272.00006, 64.00001, 320.00006, 0, 272.00006, -64.00001)
+polygon = PackedVector2Array(240.00006, -104.000015, 24.000006, -24.000004, 0, -56.000008, -40.000008, 0, 0, 56.000008, 24.000006, 24.000004, 232.00006, 104.000015, 272.00006, 64.00001, 320.00006, 0, 272.00006, -64.00001)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1542579118]
 visible = false
@@ -173,7 +172,6 @@ scale = Vector2(1000, 1000)
 texture = ExtResource("7_vpsq7")
 
 [node name="Label" type="Label" parent="." unique_id=380862030]
-visible = false
 offset_left = -16.0
 offset_top = -40.0
 offset_right = 24.0
