@@ -23,3 +23,4 @@ func _on_body_entered(body):
 func _on_area_entered(area):
 	if area.has_method("damage"):
 		area.damage(attack)
+		queue_free()

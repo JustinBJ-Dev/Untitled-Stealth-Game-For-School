@@ -42,4 +42,5 @@ func take_damage(damage) -> void:
 
 func die() -> void:
 	print("Death")
-	get_tree().reload_current_scene()
+	#get_tree().reload_current_scene()
+	get_tree().call_deferred("reload_current_scene")

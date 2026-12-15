@@ -34,7 +34,7 @@ height = 48.0
 radius = 384.0
 
 [node name="turretEnemy" type="CharacterBody2D" unique_id=1369649150 node_paths=PackedStringArray("nav2d", "detectionCast", "detectionArea", "visual", "visualContainer", "stateMachine", "tookHit_State")]
-collision_layer = 10
+collision_layer = 2
 collision_mask = 8
 script = ExtResource("1_a54xr")
 nav2d = NodePath("NavigationAgent2D")

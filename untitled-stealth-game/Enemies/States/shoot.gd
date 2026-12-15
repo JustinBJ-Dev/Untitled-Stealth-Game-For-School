@@ -92,11 +92,12 @@ func update(delta: float) -> void:
 				return
 		
 		if enemy_.is_detecting_player == false:
-			for i in shootingArea.get_overlapping_areas():
-				if i.is_in_group("player"):
-					return
-				else:
-					switch_to(Search)
+			if shootingArea != null:
+				for i in shootingArea.get_overlapping_areas():
+					if i.is_in_group("player"):
+						return
+					else:
+						switch_to(Search)
 	
 	if enemy_.is_detecting_player == false && shootingArea == null:
 		switch_to(Search)
@@ -130,6 +131,7 @@ func shoot() -> void:
 	temp.set("area_direction", direction)
 	temp.set("rotation", enemy_.visual.rotation + deg_to_rad(enemy_.visualRotation))
 	enemy_.add_sibling(temp)
+	
 
 func cooldownTimeout() -> void:
 	shotsLeft = numberOf_Shots

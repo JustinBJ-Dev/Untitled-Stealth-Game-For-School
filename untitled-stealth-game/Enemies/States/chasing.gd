@@ -76,8 +76,7 @@ func handle_path() -> void:
 	enemy_.target = enemy_.player_node
 
 func navTimeout() -> void:
-	if enemy_.is_detecting_player:
-		enemy_.set_target()
+	enemy_.set_target()
 
 func dashTimeout() -> void:
 	can_dash = true
