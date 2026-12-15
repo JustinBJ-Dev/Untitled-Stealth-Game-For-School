@@ -28,6 +28,7 @@ func _ready() -> void:
 
 func enter_state() -> void:
 	canNotChase = false
+	chaseWaitTime = chaseTime
 	
 	enemy_.SPEED = enemy_speed
 	enemy_.target = enemy_.player_node
@@ -62,12 +63,12 @@ func handle_dash() -> void:
 		if enemy_.is_detecting_player == true:
 			for i in dashingArea.get_overlapping_areas():
 				if i.is_in_group("player") == true:
-					switch_state.emit(Dashing)
+					switch_to(Dashing)
 
 func is_detecting_player() -> void:
 	if enemy_.is_detecting_player != true:
 		if canNotChase == true:
-			switch_state.emit(Idle)
+			switch_to(Idle)
 	else:
 		return
 
@@ -75,7 +76,8 @@ func handle_path() -> void:
 	enemy_.target = enemy_.player_node
 
 func navTimeout() -> void:
-	parent.set_target()
+	if enemy_.is_detecting_player:
+		enemy_.set_target()
 
 func dashTimeout() -> void:
 	can_dash = true

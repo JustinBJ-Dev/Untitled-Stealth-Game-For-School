@@ -72,7 +72,7 @@ func look_around() -> void:
 
 func is_detecting_player() -> void:
 	if enemy_.is_detecting_player == true:
-		switch_state.emit(Chasing)
+		switch_to(Chasing)
 
 func heard_sound(sound : Sound) -> void:
 	target_point.global_position = sound.global_position
@@ -91,7 +91,7 @@ func waitTimeout() -> void:
 	waitTimer.stop()
 
 func lookTimeout() -> void:
-	switch_state.emit(FollowPath)
+	switch_to(FollowPath)
 
 func exit_state() -> void:
 	if rotation_tween:

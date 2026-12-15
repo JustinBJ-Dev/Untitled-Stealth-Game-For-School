@@ -13,6 +13,7 @@ var start_visuals : bool = true
 var visualTimer : Timer
 @export var visual_timer_wait_time : float = 0.25
 
+@export var shootingArea : Area2D
 
 @export_category("Shooting")
 @export var Bullet: PackedScene
@@ -20,6 +21,8 @@ var visualTimer : Timer
 @export var numberOf_Shots: int
 @export var timeBetween_Shots: int
 @export var shotDamage: float
+
+@export var numberOf_blinks : int = 4
 
 var timer: int
 var shotsLeft: int = 0
@@ -48,6 +51,8 @@ func _ready() -> void:
 	visualTimer.timeout.connect(visualTimer_Timeout)
 
 func enter_state() -> void:
+	enemy_.nav2d.target_position = enemy_.global_position
+	
 	line.modulate = Color(0.0, 0.431, 1.0)
 	enemy_.target = enemy_.player_node
 	
@@ -74,8 +79,28 @@ func update(delta: float) -> void:
 	targetPoint = enemy_.target.global_position
 	
 	timer += 1
-	if enemy_.is_detecting_player == false:
-		switch_state.emit(Search)
+	
+	enemy_.reset_velocity()
+	
+	
+	if enemy_.detectionCast.get_collider() != enemy_.player_node:
+		switch_to(Search)
+	
+	if shootingArea != null:
+		for i in shootingArea.get_overlapping_areas():
+			if i.is_in_group("player"):
+				return
+		
+		if enemy_.is_detecting_player == false:
+			for i in shootingArea.get_overlapping_areas():
+				if i.is_in_group("player"):
+					return
+				else:
+					switch_to(Search)
+	
+	if enemy_.is_detecting_player == false && shootingArea == null:
+		switch_to(Search)
+		return
 		
 	
 
@@ -111,7 +136,7 @@ func cooldownTimeout() -> void:
 	pass
 
 func visualTimer_Timeout() -> void:
-	if blinks < 4:
+	if blinks < numberOf_blinks:
 		line.modulate = Color(0.0, 0.431, 1.0)
 		if line.visible == true:
 			line.visible = false

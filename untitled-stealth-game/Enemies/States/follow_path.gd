@@ -122,7 +122,7 @@ func _rotate_path():
 	pass
 
 func heard_sound(_sound : Sound) -> void:
-	switch_state.emit(FollowSound)
+	switch_to(FollowSound)
 	pass
 
 func navTimeout():
@@ -139,7 +139,7 @@ func _handle_path() -> void:
 
 func _is_detecting_player() -> void:
 	if enemy_.detecting_player():
-		switch_state.emit(Chasing)
+		switch_to(Chasing)
 
 func exit_state() -> void:
 	if rotation_tween:

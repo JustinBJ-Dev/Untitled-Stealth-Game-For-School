@@ -4,5 +4,5 @@ extends EnemyState
 
 func update(delta: float) -> void:
 	if enemy_.is_detecting_player:
-		switch_state.emit(Shoot)
+		switch_to(Shoot)
 	pass

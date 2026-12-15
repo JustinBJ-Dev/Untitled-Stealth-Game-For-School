@@ -3,10 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://b2huk5v86713o" path="res://Player/player.tscn" id="1_37kl0"]
 [ext_resource type="Script" uid="uid://c3xk3hlqktsre" path="res://levels/BaseLevel/base_level.gd" id="1_xersf"]
 [ext_resource type="Texture2D" uid="uid://bshvkkqg3lixw" path="res://square.png" id="1_ykrsh"]
-[ext_resource type="PackedScene" uid="uid://unfnr5bqlyaj" path="res://Enemies/dashing_enemy.tscn" id="2_8uh7m"]
 [ext_resource type="Script" uid="uid://h4i2gpigi1o7" path="res://addons/Partol Points Plugin/Partol.gd" id="2_ppyta"]
 [ext_resource type="TileSet" uid="uid://b413unu3axh5k" path="res://Art/base_tile_set.tres" id="2_vbegm"]
 [ext_resource type="PackedScene" uid="uid://d2gkci8gyruaw" path="res://addons/Partol Points Plugin/partol_logic.tscn" id="3_ykrsh"]
+[ext_resource type="PackedScene" uid="uid://dxyt26p3vlbwj" path="res://Enemies/shooter_enemy.tscn" id="7_00tp4"]
 [ext_resource type="PackedScene" uid="uid://cg6c87bmislur" path="res://Items/item.tscn" id="7_vbegm"]
 [ext_resource type="PackedScene" uid="uid://b5hn5guoojx3x" path="res://Entitles/star.tscn" id="8_ehkex"]
 [ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/door.tscn" id="10_00tp4"]
@@ -84,10 +84,9 @@ metadata/_edit_lock_ = true
 
 [node name="PartolLogic" parent="Partol" unique_id=835768422 instance=ExtResource("3_ykrsh")]
 
-[node name="dashingEnemy" parent="Partol/PartolLogic" unique_id=1369649150 node_paths=PackedStringArray("partol_path") instance=ExtResource("2_8uh7m")]
-position = Vector2(1024, 192)
+[node name="ShooterEnemy" parent="Partol/PartolLogic" unique_id=735272569 node_paths=PackedStringArray("partol_path") instance=ExtResource("7_00tp4")]
+position = Vector2(1022, 194)
 partol_path = NodePath("..")
-visualRotation = 180.0
 
 [node name="Item" parent="." unique_id=1206623203 instance=ExtResource("7_vbegm")]
 position = Vector2(344, 240)

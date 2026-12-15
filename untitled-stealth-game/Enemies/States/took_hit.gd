@@ -34,7 +34,7 @@ func enter_state() -> void:
 	call_deferred("disable_collision")
 
 func disable_collision() -> void:
-	hitbox.disabled = true
+	if hitbox != null: hitbox.disabled = true
 	enemy_.set_collision_layer_value(2, false)
 	enemy_.set_collision_mask_value(1, false)
 
@@ -53,14 +53,14 @@ func visualTimer_Timeout() -> void:
 	pass
 
 func stateTimer_Timeout() -> void:
-	switch_state.emit(FollowPath)
+	switch_to(FollowPath)
 	pass
 
 func exit_state() -> void:
 	enemy_.set_collision_layer_value(2, true)
 	enemy_.set_collision_mask_value(1, true)
 	enemy_.navigating = true
-	hitbox.disabled = false
+	if hitbox != null: hitbox.disabled = false
 	
 	visualTimer.stop()
 	stateTimer.stop()

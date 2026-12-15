@@ -27,11 +27,11 @@ func physics_update(delta: float) -> void:
 	enemy_.velocity = direction * dashing_speed
 	
 	if enemy_.is_on_wall():
-		switch_state.emit(Idle)
+		switch_to(Idle)
 
 func timeout() -> void:
 	if enemy_.global_position.distance_to(enemy_.target.global_position) > 194:
-		switch_state.emit(Idle)
+		switch_to(Idle)
 
 func exit_state() -> void:
 	enemy_.hitBox.disabled = true

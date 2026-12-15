@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://dxyt26p3vlbwj"]
 
 [ext_resource type="Script" uid="uid://xieq3na4dp1i" path="res://Enemies/enemy.gd" id="1_djue5"]
+[ext_resource type="Script" uid="uid://blokt4d45eotq" path="res://StateMachine/StataMachine.gd" id="2_6nofj"]
+[ext_resource type="Texture2D" uid="uid://dusaa0rf14sqo" path="res://Lighting/spotlight.png" id="2_72l6w"]
+[ext_resource type="Texture2D" uid="uid://d2kllw61p3vvr" path="res://Lighting/flashlight.png" id="3_2hev5"]
+[ext_resource type="Script" uid="uid://dgfrsdc1ytgb3" path="res://Enemies/States/follow_path.gd" id="3_p1pel"]
+[ext_resource type="Script" uid="uid://bbpqrrw4ildsd" path="res://Enemies/States/follow_sound.gd" id="4_e7l4d"]
+[ext_resource type="Script" uid="uid://g047vqs6l0uj" path="res://Enemies/States/chasing.gd" id="5_wi2ny"]
+[ext_resource type="Script" uid="uid://q1amah0t1201" path="res://Enemies/States/took_hit.gd" id="6_p1pel"]
+[ext_resource type="Script" uid="uid://4qyg0ldvrsct" path="res://Enemies/States/shoot.gd" id="7_3hssh"]
+[ext_resource type="Script" uid="uid://1luamwpusv0q" path="res://Entitles/sound_area.gd" id="7_e7l4d"]
+[ext_resource type="PackedScene" uid="uid://cd7h7t1wkh2mo" path="res://Entitles/bullet.tscn" id="8_f62cg"]
+[ext_resource type="Script" uid="uid://djd3qb3vcbyb1" path="res://Entitles/HurtBox.gd" id="12_2hev5"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_p7o00"]
 
@@ -10,25 +21,158 @@
 radius = 5.0
 height = 14.0
 
-[node name="ShooterEnemy" type="CharacterBody2D" unique_id=735272569]
+[sub_resource type="CircleShape2D" id="CircleShape2D_wi2ny"]
+radius = 384.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p7o00"]
+radius = 576.05554
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tv8h6"]
+radius = 24.0
+height = 48.0
+
+[node name="ShooterEnemy" type="CharacterBody2D" unique_id=735272569 node_paths=PackedStringArray("nav2d", "detectionCast", "detectionArea", "visual", "visualContainer", "stateMachine", "tookHit_State")]
+collision_layer = 2
+collision_mask = 9
 script = ExtResource("1_djue5")
+nav2d = NodePath("NavigationAgent2D")
+detectionCast = NodePath("detectionCast")
+detectionArea = NodePath("VisualContainer/Visuals/visionCone")
+visual = NodePath("VisualContainer/Visuals")
+visualContainer = NodePath("VisualContainer")
+stateMachine = NodePath("StateMachine")
+tookHit_State = NodePath("StateMachine/TookHit")
 metadata/_custom_type_script = "uid://xieq3na4dp1i"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1888699899]
+debug_enabled = true
 
 [node name="VisualContainer" type="Node2D" parent="." unique_id=2091436568]
 
 [node name="Visuals" type="Node2D" parent="VisualContainer" unique_id=491618159]
 
 [node name="Body" type="MeshInstance2D" parent="VisualContainer/Visuals" unique_id=1322266787]
-scale = Vector2(19, 16)
+position = Vector2(1.66893e-06, 4.7683716e-07)
+rotation = 4.712389
+scale = Vector2(47.999996, 47.999996)
 mesh = SubResource("PrismMesh_p7o00")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="VisualContainer/Visuals" unique_id=920887573]
 modulate = Color(0, 0.43137255, 1, 1)
-position = Vector2(-2.3841858e-07, 4)
-scale = Vector2(10, 8)
+position = Vector2(24, 7.1054274e-15)
+rotation = 4.712389
+scale = Vector2(22.5, 22)
 mesh = SubResource("PrismMesh_pj23d")
+
+[node name="visionCone" type="Area2D" parent="VisualContainer/Visuals" unique_id=1689411340]
+scale = Vector2(0.9999998, 0.9999999)
+collision_layer = 2
+collision_mask = 13
+metadata/_edit_lock_ = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisualContainer/Visuals/visionCone" unique_id=1745470025]
+polygon = PackedVector2Array(240.00006, -128.00002, 24.000006, -24.000004, 0, -56.000008, -40.000008, 0, 0, 56.000008, 24.000006, 24.000004, 232.00006, 120.000015, 304.00006, 72.00001, 352.0001, 0, 304.00006, -88.00001)
+
+[node name="PointLight2D" type="PointLight2D" parent="VisualContainer/Visuals" unique_id=180739072]
+scale = Vector2(1.9999999, 1.9999999)
+blend_mode = 2
+shadow_enabled = true
+texture = ExtResource("2_72l6w")
+
+[node name="PointLight2D2" type="PointLight2D" parent="VisualContainer/Visuals" unique_id=201475086]
+scale = Vector2(8.134072, 8.125002)
+blend_mode = 2
+shadow_enabled = true
+texture = ExtResource("3_2hev5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1871489872]
 position = Vector2(0, -3)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_pj23d")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1732315324 node_paths=PackedStringArray("initail_state")]
+script = ExtResource("2_6nofj")
+initail_state = NodePath("FollowPath")
+metadata/_custom_type_script = "uid://blokt4d45eotq"
+
+[node name="FollowPath" type="Node" parent="StateMachine" unique_id=1781620475 node_paths=PackedStringArray("Chasing", "FollowSound", "enemy_")]
+script = ExtResource("3_p1pel")
+Chasing = NodePath("../Chasing")
+FollowSound = NodePath("../FollowSound")
+enemy_ = NodePath("../..")
+metadata/_custom_type_script = "uid://b5lqognjyej6y"
+
+[node name="FollowSound" type="Node" parent="StateMachine" unique_id=776896299 node_paths=PackedStringArray("Chasing", "FollowPath", "enemy_")]
+script = ExtResource("4_e7l4d")
+Chasing = NodePath("../Chasing")
+FollowPath = NodePath("../FollowPath")
+enemy_ = NodePath("../..")
+metadata/_custom_type_script = "uid://b5lqognjyej6y"
+
+[node name="Chasing" type="Node" parent="StateMachine" unique_id=536443995 node_paths=PackedStringArray("detectionCast", "dashingArea", "Idle", "Dashing", "enemy_")]
+script = ExtResource("5_wi2ny")
+enemy_speed = 200
+naviagation_timer_wait_time = 0.25
+dashing_timer_wait_time = 1.0
+detectionCast = NodePath("../../detectionCast")
+dashingArea = NodePath("../../ShootArea")
+Idle = NodePath("../FollowPath")
+Dashing = NodePath("../Shooting")
+enemy_ = NodePath("../..")
+metadata/_custom_type_script = "uid://bww1i0uvfgc1w"
+
+[node name="TookHit" type="Node" parent="StateMachine" unique_id=653266105 node_paths=PackedStringArray("visuals", "FollowPath", "enemy_")]
+script = ExtResource("6_p1pel")
+visuals = NodePath("../../VisualContainer/Visuals")
+FollowPath = NodePath("../FollowPath")
+enemy_ = NodePath("../..")
+metadata/_custom_type_script = "uid://b5lqognjyej6y"
+
+[node name="Shooting" type="Node" parent="StateMachine" unique_id=1262816088 node_paths=PackedStringArray("shootingArea", "Search", "enemy_")]
+script = ExtResource("7_3hssh")
+cooldown_timer_wait_time = 1.0
+visual_timer_wait_time = 0.01
+shootingArea = NodePath("../../ShootArea")
+Bullet = ExtResource("8_f62cg")
+numberOf_Shots = 2
+timeBetween_Shots = 3
+shotDamage = 1.0
+numberOf_blinks = 0
+Search = NodePath("../Chasing")
+enemy_ = NodePath("../..")
+
+[node name="detectionCast" type="RayCast2D" parent="." unique_id=649054031]
+collision_mask = 9
+
+[node name="Label" type="Label" parent="." unique_id=929816174]
+offset_left = -16.0
+offset_top = -40.0
+offset_right = 24.0
+offset_bottom = -17.0
+
+[node name="SoundArea" type="Area2D" parent="." unique_id=1404081579]
+script = ExtResource("7_e7l4d")
+metadata/_custom_type_script = "uid://1luamwpusv0q"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SoundArea" unique_id=2060450106]
+shape = SubResource("CircleShape2D_wi2ny")
+
+[node name="ShootArea" type="Area2D" parent="." unique_id=403997307]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShootArea" unique_id=1627938032]
+shape = SubResource("CircleShape2D_p7o00")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=808045499]
+collision_layer = 128
+collision_mask = 16
+script = ExtResource("12_2hev5")
+hitExceptions = [null]
+metadata/_custom_type_script = "uid://djd3qb3vcbyb1"
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=705691543]
+shape = SubResource("CapsuleShape2D_tv8h6")
+
+[connection signal="heard_sound" from="SoundArea" to="StateMachine/FollowPath" method="heard_sound"]
+[connection signal="heard_sound" from="SoundArea" to="StateMachine/FollowSound" method="heard_sound"]
+[connection signal="tookHit" from="HurtBox" to="." method="_on_hurt_box_took_hit"]

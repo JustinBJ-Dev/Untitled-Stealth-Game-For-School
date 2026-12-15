@@ -22,7 +22,6 @@ LevelStats="*uid://do0epvt5uihe6"
 
 [display]
 
-window/size/mode=2
 window/stretch/mode="canvas_items"
 
 [editor_plugins]
