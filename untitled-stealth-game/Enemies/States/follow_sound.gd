@@ -41,6 +41,7 @@ func _ready() -> void:
 	add_child(target_point)
 
 func enter_state() -> void:
+	
 	enemy_.navigating = false
 	enemy_.reset_velocity()
 	at_point = false

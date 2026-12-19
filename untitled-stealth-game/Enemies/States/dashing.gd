@@ -8,6 +8,8 @@ var dashingTimer : Timer
 
 @export_category("States")
 @export var Idle : State
+@export var Chasing : State
+
 
 func enter_state() -> void:
 	enemy_.set_collision_mask_value(1, false)
@@ -23,15 +25,14 @@ func enter_state() -> void:
 	direction = enemy_.global_position.direction_to(enemy_.target.global_position)
 	enemy_.SPEED = dashing_speed
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	enemy_.velocity = direction * dashing_speed
 	
 	if enemy_.is_on_wall():
-		switch_to(Idle)
+		switch_to(Chasing)
 
 func timeout() -> void:
-	if enemy_.global_position.distance_to(enemy_.target.global_position) > 194:
-		switch_to(Idle)
+	switch_to(Chasing)
 
 func exit_state() -> void:
 	enemy_.hitBox.disabled = true

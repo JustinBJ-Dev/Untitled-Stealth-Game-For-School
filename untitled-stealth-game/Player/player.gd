@@ -1,14 +1,16 @@
-class_name  player extends CharacterBody2D
+class_name  player 
+extends CharacterBody2D
 
 var dirX: float
 var dirY: float
-var playerInput  : Vector2
+
 var playerDirection : Vector2
+var player_input  : Vector2
 
-var playerHealth : float = 10.0: set = take_damage
-var playerEnergy : float = 100
+var player_health : float = 10.0: set = take_damage
+var player_energy : float = 100
 
-var hasItems : bool = true
+var has_items : bool = true
 
 @export var healthBar : ProgressBar
 @export var energyBar : ProgressBar
@@ -16,20 +18,19 @@ var hasItems : bool = true
 func _process(_delta):
 	dirX = Input.get_axis("input_left", "input_right")
 	dirY = Input.get_axis("input_up", "input_down")
-	playerInput.x = round(dirX)
-	playerInput.y = round(dirY)
-	playerInput = playerInput.normalized()
+	player_input.x = round(dirX)
+	player_input.y = round(dirY)
+	player_input = player_input.normalized()
 	playerDirection = Vector2(cos(rotation),sin(rotation)).normalized()
 	
-	if playerEnergy < 100:
-		playerEnergy += 1.25
+	if player_energy < 100:
+		player_energy += 2
 	
-	manage_ui()
+	_manage_ui()
 
-func manage_ui() -> void:
-	healthBar.value = playerHealth
-	energyBar.value = playerEnergy
-	pass
+func _manage_ui() -> void:
+	healthBar.value = player_health
+	energyBar.value = player_energy
 
 func _physics_process(_delta: float) -> void:
 	self.look_at(global_position + velocity)
@@ -37,10 +38,9 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func take_damage(damage) -> void:
-	playerHealth -= damage
+	player_health -= damage
 	
 
 func die() -> void:
 	print("Death")
-	#get_tree().reload_current_scene()
 	get_tree().call_deferred("reload_current_scene")

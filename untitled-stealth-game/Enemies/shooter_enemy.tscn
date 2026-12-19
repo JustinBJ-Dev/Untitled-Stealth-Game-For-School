@@ -31,17 +31,17 @@ radius = 576.05554
 radius = 24.0
 height = 48.0
 
-[node name="ShooterEnemy" type="CharacterBody2D" unique_id=735272569 node_paths=PackedStringArray("nav2d", "detectionCast", "detectionArea", "visual", "visualContainer", "stateMachine", "tookHit_State")]
+[node name="ShooterEnemy" type="CharacterBody2D" unique_id=735272569 node_paths=PackedStringArray("nav2d", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "tookhit_state")]
 collision_layer = 2
 collision_mask = 9
 script = ExtResource("1_djue5")
 nav2d = NodePath("NavigationAgent2D")
-detectionCast = NodePath("detectionCast")
-detectionArea = NodePath("VisualContainer/Visuals/visionCone")
+detection_cast = NodePath("detectionCast")
+detection_area = NodePath("VisualContainer/Visuals/visionCone")
 visual = NodePath("VisualContainer/Visuals")
-visualContainer = NodePath("VisualContainer")
-stateMachine = NodePath("StateMachine")
-tookHit_State = NodePath("StateMachine/TookHit")
+visual_container = NodePath("VisualContainer")
+state_machine = NodePath("StateMachine")
+tookhit_state = NodePath("StateMachine/TookHit")
 metadata/_custom_type_script = "uid://xieq3na4dp1i"
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1888699899]
@@ -109,13 +109,14 @@ FollowPath = NodePath("../FollowPath")
 enemy_ = NodePath("../..")
 metadata/_custom_type_script = "uid://b5lqognjyej6y"
 
-[node name="Chasing" type="Node" parent="StateMachine" unique_id=536443995 node_paths=PackedStringArray("detectionCast", "dashingArea", "Idle", "Dashing", "enemy_")]
+[node name="Chasing" type="Node" parent="StateMachine" unique_id=536443995 node_paths=PackedStringArray("detectionCast", "closeTo_Area", "Idle", "Dashing", "enemy_")]
 script = ExtResource("5_wi2ny")
+chaseTime = 300
 enemy_speed = 200
 naviagation_timer_wait_time = 0.25
 dashing_timer_wait_time = 1.0
 detectionCast = NodePath("../../detectionCast")
-dashingArea = NodePath("../../ShootArea")
+closeTo_Area = NodePath("../../ShootArea")
 Idle = NodePath("../FollowPath")
 Dashing = NodePath("../Shooting")
 enemy_ = NodePath("../..")
@@ -138,6 +139,7 @@ numberOf_Shots = 2
 timeBetween_Shots = 3
 shotDamage = 1.0
 numberOf_blinks = 0
+on_enter_shoot = true
 Search = NodePath("../Chasing")
 enemy_ = NodePath("../..")
 
@@ -160,6 +162,7 @@ shape = SubResource("CircleShape2D_wi2ny")
 [node name="ShootArea" type="Area2D" parent="." unique_id=403997307]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ShootArea" unique_id=1627938032]
+visible = false
 shape = SubResource("CircleShape2D_p7o00")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=808045499]

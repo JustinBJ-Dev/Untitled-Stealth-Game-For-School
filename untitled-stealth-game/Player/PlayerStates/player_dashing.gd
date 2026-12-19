@@ -9,6 +9,8 @@ var direction : Vector2
 @export_category("States")
 @export var Idle : State
 
+var sound : Sound
+
 
 func enter_state() -> void:
 	dashingTimer = Timer.new()
@@ -17,8 +19,10 @@ func enter_state() -> void:
 	dashingTimer.timeout.connect(timeout)
 	dashingTimer.start()
 	
+	play_sound()
+	
 	direction = player_.playerDirection
-	player_.playerEnergy = 0
+	player_.player_energy = 0
 	pass
 
 func physics_update(_delta: float) -> void:
@@ -27,6 +31,11 @@ func physics_update(_delta: float) -> void:
 func timeout() -> void:
 	switch_state.emit(Idle)
 	pass
+
+func play_sound() -> void:
+	sound = Sound.new()
+	sound.global_position = player_.global_position
+	add_sibling(sound)
 
 func exit_state() -> void:
 	dashingTimer.queue_free()

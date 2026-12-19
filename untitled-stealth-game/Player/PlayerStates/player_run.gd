@@ -12,9 +12,9 @@ func update(_delta: float) -> void:
 		switch_state.emit(Idle_State)
 	
 	if Input.is_action_just_pressed("input_dash"):
-		if player_.playerEnergy >= 100:
+		if player_.player_energy >= 100:
 			switch_state.emit(Dashing)
 
 func physics_update(_delta: float) -> void:
-	player_.velocity.x = lerp(player_.velocity.x, SPEED * player_.playerInput.x, ACCEL)
-	player_.velocity.y = lerp(player_.velocity.y, SPEED * player_.playerInput.y, ACCEL)
+	player_.velocity.x = lerp(player_.velocity.x, SPEED * player_.player_input.x, ACCEL)
+	player_.velocity.y = lerp(player_.velocity.y, SPEED * player_.player_input.y, ACCEL)

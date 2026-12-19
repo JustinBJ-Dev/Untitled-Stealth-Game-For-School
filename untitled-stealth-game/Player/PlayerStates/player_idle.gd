@@ -10,7 +10,7 @@ func update(_delta: float) -> void:
 		switch_state.emit(Run_State)
 	
 	if Input.is_action_just_pressed("input_dash"):
-		if player_.playerEnergy >= 100:
+		if player_.player_energy >= 100:
 			switch_state.emit(Dashing)
 
 func physics_update(_delta: float) -> void:

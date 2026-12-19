@@ -5,14 +5,12 @@ var max_stars : int = 3
 var stars : Array
 
 @export var door : Door
-@export var background : Sprite2D
 
 @export var NextScene: StringName = &"FILL ME"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	LevelStats.current_stars = 0
-	background.visible = true
 	
 	door.levelFinished.connect(change_scene)
 	

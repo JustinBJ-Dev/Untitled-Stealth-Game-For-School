@@ -6,32 +6,38 @@ var enemyPoint : Vector2
 var targetPoint : Vector2
 
 var cooldownTimer : Timer
-@export var cooldown_timer_wait_time : float = 2
+
 
 var blinks : int = 0
 var start_visuals : bool = true
 var visualTimer : Timer
-@export var visual_timer_wait_time : float = 0.25
 
-@export var shootingArea : Area2D
-
-@export_category("Shooting")
-@export var Bullet: PackedScene
-
-@export var numberOf_Shots: int
-@export var timeBetween_Shots: int
-@export var shotDamage: float
-
-@export var numberOf_blinks : int = 4
 
 var timer: int
 var shotsLeft: int = 0
 var canShoot : bool = false
 
 var direction
+@export_category("Shooting")
+@export_subgroup("Properties")
+@export var numberOf_Shots: int
+@export var timeBetween_Shots: int
+@export var cooldown_timer_wait_time : float = 2
+@export var shotDamage: float
+@export var on_enter_shoot : bool = false
+
+@export_subgroup("Blinking")
+@export var numberOf_blinks : int = 4
+@export var visual_timer_wait_time : float = 0.25
+
+@export_subgroup("Nodes")
+@export var Bullet: PackedScene
+@export var shootingArea : Area2D
 
 @export_category("States")
 @export var Search : State
+
+var sound : Sound
 
 func _ready() -> void:
 	line = Line2D.new()
@@ -65,9 +71,18 @@ func enter_state() -> void:
 	shotsLeft = 0
 	canShoot = false
 	start_visuals = true
+	
+	if on_enter_shoot:
+		_enter_shoot()
 	pass
 
-func update(delta: float) -> void:
+func _enter_shoot() -> void:
+	shotsLeft = numberOf_Shots
+	canShoot = true
+	pass
+
+
+func update(_delta: float) -> void:
 	enemy_.visual.look_at(targetPoint)
 	line.clear_points()
 	
@@ -83,7 +98,7 @@ func update(delta: float) -> void:
 	enemy_.reset_velocity()
 	
 	
-	if enemy_.detectionCast.get_collider() != enemy_.player_node:
+	if enemy_.detection_cast.get_collider() != enemy_.player_node:
 		switch_to(Search)
 	
 	if shootingArea != null:
@@ -105,7 +120,7 @@ func update(delta: float) -> void:
 		
 	
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	direction = (targetPoint - enemyPoint).normalized()
 	
 	if shotsLeft > 0 && canShoot == true:
@@ -132,6 +147,12 @@ func shoot() -> void:
 	temp.set("rotation", enemy_.visual.rotation + deg_to_rad(enemy_.visualRotation))
 	enemy_.add_sibling(temp)
 	
+	play_sound()
+
+func play_sound() -> void:
+	sound = Sound.new()
+	sound.global_position = enemy_.global_position
+	add_sibling(sound)
 
 func cooldownTimeout() -> void:
 	shotsLeft = numberOf_Shots

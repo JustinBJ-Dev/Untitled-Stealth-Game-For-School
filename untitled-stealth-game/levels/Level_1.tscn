@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c3xk3hlqktsre" path="res://levels/BaseLevel/base_level.gd" id="1_f68xm"]
 [ext_resource type="TileSet" uid="uid://b413unu3axh5k" path="res://Art/base_tile_set.tres" id="2_srtdy"]
 [ext_resource type="Texture2D" uid="uid://bshvkkqg3lixw" path="res://square.png" id="3_g2b43"]
-[ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/door.tscn" id="4_hh1c0"]
+[ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/portal.tscn" id="4_hh1c0"]
 [ext_resource type="PackedScene" uid="uid://b2huk5v86713o" path="res://Player/player.tscn" id="5_xyln3"]
 [ext_resource type="Script" uid="uid://h4i2gpigi1o7" path="res://addons/Partol Points Plugin/Partol.gd" id="6_qo8t7"]
 [ext_resource type="PackedScene" uid="uid://d2gkci8gyruaw" path="res://addons/Partol Points Plugin/partol_logic.tscn" id="7_r1876"]

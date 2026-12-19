@@ -38,7 +38,7 @@ func disable_collision() -> void:
 	enemy_.set_collision_layer_value(2, false)
 	enemy_.set_collision_mask_value(1, false)
 
-func update(delta: float) -> void:
+func update(_delta: float) -> void:
 	enemy_.is_detecting_player = false
 
 func physics_update(_delta: float) -> void:

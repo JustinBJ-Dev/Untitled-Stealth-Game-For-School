@@ -5,7 +5,7 @@
 [ext_resource type="TileSet" uid="uid://b413unu3axh5k" path="res://Art/base_tile_set.tres" id="2_p5284"]
 [ext_resource type="Script" uid="uid://h4i2gpigi1o7" path="res://addons/Partol Points Plugin/Partol.gd" id="3_46036"]
 [ext_resource type="PackedScene" uid="uid://b2huk5v86713o" path="res://Player/player.tscn" id="3_p5284"]
-[ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/door.tscn" id="4_6w4ab"]
+[ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/portal.tscn" id="4_6w4ab"]
 [ext_resource type="PackedScene" uid="uid://d2gkci8gyruaw" path="res://addons/Partol Points Plugin/partol_logic.tscn" id="4_maq6b"]
 [ext_resource type="PackedScene" uid="uid://cg6c87bmislur" path="res://Items/item.tscn" id="7_0rg8l"]
 [ext_resource type="PackedScene" uid="uid://b5hn5guoojx3x" path="res://Entitles/star.tscn" id="8_6w4ab"]
@@ -18,13 +18,12 @@ source_geometry_mode = 1
 source_geometry_group_name = &"navigation_collision"
 agent_radius = 24.0
 
-[node name="BaseLevel" type="Node2D" unique_id=532202032 node_paths=PackedStringArray("door", "background")]
+[node name="BaseLevel" type="Node2D" unique_id=532202032 node_paths=PackedStringArray("door")]
 script = ExtResource("1_46036")
 door = NodePath("Door")
-background = NodePath("Sprite2D")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=768266200]
+[node name="Background" type="Sprite2D" parent="." unique_id=768266200]
 modulate = Color(0.7387694, 0.58814853, 0.9745365, 1)
 z_index = -2
 position = Vector2(552, 312)

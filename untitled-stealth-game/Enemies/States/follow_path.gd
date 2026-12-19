@@ -1,11 +1,11 @@
 extends EnemyState
 
-var navTimer : Timer
+var nav_timer : Timer
 var target_point : Marker2D
 
-var partolPath : Partol_Path
-var onPath : bool #Whether you're on path or not
-var pathPosition : Vector2 #Last point you were on path
+var partol_path : Partol_Path
+var on_path : bool #Whether you're on path or not
+var path_position : Vector2 #Last point you were on path
 
 var current_point_position : Vector2 #Contains the position of the current point
 var current_point_number : int = 0 #Contains the current point on the path
@@ -25,10 +25,10 @@ var rotation_tween : Tween
 @export var FollowSound : State
 
 func _ready() -> void:
-	navTimer = Timer.new()
-	navTimer.set_wait_time(naviagation_timer_wait_time)
-	add_child(navTimer)
-	navTimer.timeout.connect(navTimeout)
+	nav_timer = Timer.new()
+	nav_timer.set_wait_time(naviagation_timer_wait_time)
+	add_child(nav_timer)
+	nav_timer.timeout.connect(navTimeout)
 	
 	
 	rotationTimer = Timer.new()
@@ -38,25 +38,25 @@ func _ready() -> void:
 	target_point = Marker2D.new()
 	add_child(target_point)
 	
-	partolPath = enemy_.partol_path
-	partolPath.get_path_points()
+	partol_path = enemy_.partol_path
+	partol_path.get_path_points()
 	
 	
 	pass
 
 func enter_state() -> void:
 	enemy_.navigating = true
-	navTimer.start()
+	nav_timer.start()
 	enemy_.SPEED = enemy_speed
 	
 	_determine_path_on_enter()
 
 func _determine_path_on_enter() -> void: #If the last position on the path is closer than the closet point, the enemy will go the last position on the path.
-	if enemy_.global_position.distance_to(pathPosition) >= enemy_.global_position.distance_to(partolPath.get_point_position(partolPath.get_closest_point(enemy_.global_position))):
-		current_point_number = partolPath.get_closest_point(enemy_.global_position)
-		current_point_position = partolPath.get_point_position(current_point_number)
-		next_point_number = partolPath.get_next_point(current_point_number)
-		pathPosition = current_point_position
+	if enemy_.global_position.distance_to(path_position) >= enemy_.global_position.distance_to(partol_path.get_point_position(partol_path.get_closest_point(enemy_.global_position))):
+		current_point_number = partol_path.get_closest_point(enemy_.global_position)
+		current_point_position = partol_path.get_point_position(current_point_number)
+		next_point_number = partol_path.get_next_point(current_point_number)
+		path_position = current_point_position
 
 func physics_update(_delta: float) -> void:
 	
@@ -66,32 +66,32 @@ func physics_update(_delta: float) -> void:
 	_set_path_position()
 	_detect_is_at_point()
 	
-	if onPath != true:
+	if on_path != true:
 		enemy_.visual.look_at(enemy_.global_position + enemy_.velocity)
 	if rotating == false:
 		enemy_.visual.look_at(enemy_.global_position + enemy_.velocity)
 
 func _detect_is_on_path() -> void: #Detects if the enemy is current on the path
-	if enemy_.global_position.distance_to(pathPosition) <= 10:
-		onPath = true
+	if enemy_.global_position.distance_to(path_position) <= 10:
+		on_path = true
 	else:
-		onPath = false
+		on_path = false
 
-func _set_path_position() -> void: #Sets the pathPosition as the current_point_position if the enemy is onPath
-	if onPath:
-		current_point_position = partolPath.get_point_position(current_point_number)
-		pathPosition = enemy_.global_position
+func _set_path_position() -> void: #Sets the path_position as the current_point_position if the enemy is on_path
+	if on_path:
+		current_point_position = partol_path.get_point_position(current_point_number)
+		path_position = enemy_.global_position
 
 func  _detect_is_at_point() -> void: #Detect if the enemy is at a the current point, and sets next point if it is
 	if enemy_.global_position.distance_to(current_point_position) <= 10:
 		current_point_number = next_point_number
 		
-		if onPath:
-			_onPath_Behavoir()
+		if on_path:
+			_on_path_behavior()
 		
-		next_point_number = partolPath.get_next_point(current_point_number)
+		next_point_number = partol_path.get_next_point(current_point_number)
 
-func _onPath_Behavoir() -> void:
+func _on_path_behavior() -> void:
 	enemy_.navigating = false
 	enemy_.reset_velocity()
 	await  _rotate_path()
@@ -103,7 +103,7 @@ func _onPath_Behavoir() -> void:
 func _rotate_path():
 	var rotation_threshold : float = 0.5
 	
-	var direction = enemy_.global_position.direction_to(partolPath.get_point_position(current_point_number))
+	var direction = enemy_.global_position.direction_to(partol_path.get_point_position(current_point_number))
 	direction = direction.angle()
 	var dir_angle = lerp_angle(enemy_.visual.rotation, direction, 1)
 	
@@ -122,7 +122,8 @@ func _rotate_path():
 	pass
 
 func heard_sound(_sound : Sound) -> void:
-	switch_to(FollowSound)
+	if current:
+		switch_to(FollowSound)
 	pass
 
 func navTimeout():
@@ -130,10 +131,10 @@ func navTimeout():
 	enemy_.set_target()
 
 func _handle_path() -> void:
-	if onPath:
+	if on_path:
 		target_point.global_position = current_point_position
 	else:
-		target_point.global_position = pathPosition
+		target_point.global_position = path_position
 	
 	enemy_.target = target_point
 
@@ -144,7 +145,7 @@ func _is_detecting_player() -> void:
 func exit_state() -> void:
 	if rotation_tween:
 		rotation_tween.stop()
-	navTimer.stop()
+	nav_timer.stop()
 	rotationTimer.stop()
 	rotating = false
-	onPath = false
+	on_path = false

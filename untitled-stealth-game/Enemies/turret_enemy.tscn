@@ -33,19 +33,17 @@ height = 48.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_t5fij"]
 radius = 384.0
 
-[node name="turretEnemy" type="CharacterBody2D" unique_id=1369649150 node_paths=PackedStringArray("nav2d", "detectionCast", "detectionArea", "visual", "visualContainer", "stateMachine", "tookHit_State")]
+[node name="turretEnemy" type="CharacterBody2D" unique_id=1369649150 node_paths=PackedStringArray("nav2d", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "tookhit_state")]
 collision_layer = 2
 collision_mask = 8
 script = ExtResource("1_a54xr")
 nav2d = NodePath("NavigationAgent2D")
-detectionCast = NodePath("detectionCast")
-detectionArea = NodePath("VisualContainer/visionCone")
+detection_cast = NodePath("detectionCast")
+detection_area = NodePath("VisualContainer/visionCone")
 visual = NodePath("VisualContainer/Visuals")
-visualContainer = NodePath("VisualContainer")
-stateMachine = NodePath("StateMachine")
-tookHit_State = NodePath("StateMachine/TookHit")
-visualRotation = null
-SPEED = null
+visual_container = NodePath("VisualContainer")
+state_machine = NodePath("StateMachine")
+tookhit_state = NodePath("StateMachine/TookHit")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1860920870]
 shape = SubResource("CircleShape2D_p7o00")
@@ -80,6 +78,7 @@ Bullet = ExtResource("6_vll7h")
 numberOf_Shots = 2
 timeBetween_Shots = 7
 shotDamage = 1.0
+numberOf_blinks = 2
 Search = NodePath("../Searching")
 enemy_ = NodePath("../..")
 metadata/_custom_type_script = "uid://b5lqognjyej6y"

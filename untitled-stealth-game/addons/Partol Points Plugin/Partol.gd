@@ -18,6 +18,3 @@ func _enter_tree():
 	if !Engine.is_editor_hint() && !debug:
 		default_color = Color(255, 255, 255, 0)
 	pass
-
-func _process(delta):
-	pass
