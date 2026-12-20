@@ -1,5 +1,5 @@
 @tool
-class_name New_PlayCamera
+class_name PlayCamera
 extends Node2D
 
 @export var target : player
@@ -101,7 +101,6 @@ func _target_in_limits() -> bool:
 
 func get_center() -> void:
 	center_pos = Vector2(((top_line_pos + bottom_limit)/2), ((right_line_pos + left_line_pos)/2))
-	print(center_pos)
 
 func _set_line_positions() -> void:
 	left_line_pos =  self.global_position.x + left_limit
@@ -111,8 +110,6 @@ func _set_line_positions() -> void:
 
 
 func _set_camera_limits() -> void:
-	print(self, ": LeftRight: ", left_line_pos, ",  ", right_line_pos, ", ",
-	 ": TopBottom: ", top_line_pos, ", ", bottom_line_pos)
 	
 	
 	camera.limit_left = left_line_pos

@@ -3,7 +3,7 @@ extends EnemyState
 var nav_timer : Timer
 var target_point : Marker2D
 
-var partol_path : Partol_Path
+var partol_path : Partol
 var on_path : bool #Whether you're on path or not
 var path_position : Vector2 #Last point you were on path
 

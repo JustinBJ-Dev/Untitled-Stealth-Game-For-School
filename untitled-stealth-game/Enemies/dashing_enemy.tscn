@@ -35,7 +35,7 @@ height = 48.0
 radius = 384.0
 
 [node name="dashingEnemy" type="CharacterBody2D" unique_id=1369649150 node_paths=PackedStringArray("nav2d", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "tookhit_state", "hitBox")]
-collision_layer = 2
+collision_layer = 2050
 collision_mask = 9
 script = ExtResource("1_ghv5c")
 nav2d = NodePath("NavigationAgent2D")
@@ -70,6 +70,7 @@ metadata/_custom_type_script = "uid://b5lqognjyej6y"
 
 [node name="FollowSound" type="Node" parent="StateMachine" unique_id=1028627536 node_paths=PackedStringArray("Chasing", "FollowPath", "enemy_")]
 script = ExtResource("4_xn6gn")
+enemy_speed = 150
 look_timer_wait_time = 1.0
 Chasing = NodePath("../Chasing")
 FollowPath = NodePath("../FollowPath")

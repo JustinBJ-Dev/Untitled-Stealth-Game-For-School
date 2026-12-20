@@ -104,6 +104,7 @@ metadata/_custom_type_script = "uid://b5lqognjyej6y"
 
 [node name="FollowSound" type="Node" parent="StateMachine" unique_id=776896299 node_paths=PackedStringArray("Chasing", "FollowPath", "enemy_")]
 script = ExtResource("4_e7l4d")
+enemy_speed = 150
 Chasing = NodePath("../Chasing")
 FollowPath = NodePath("../FollowPath")
 enemy_ = NodePath("../..")

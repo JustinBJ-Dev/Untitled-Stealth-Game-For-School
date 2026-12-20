@@ -3,25 +3,28 @@ class_name Partol
 extends Line2D
 
 @export var debug : bool
-var Logic_Scene : PackedScene = preload("partol_logic.tscn")
+
+var path_points = {}  ##Dictionary that contains all the points on a path
 
 func _enter_tree():
 	width = 5.0
-	
-	if Engine.is_editor_hint():
-		var LogicScene = Logic_Scene.instantiate()
-		
-		if get_child_count() < 1:
-			add_child(LogicScene)
-			LogicScene.set_owner(get_tree().get_edited_scene_root())
-		pass
+	self.default_color = Color.GREEN
 	
 	if !Engine.is_editor_hint() && !debug:
 		default_color = Color(255, 255, 255, 0)
 	pass
 
+func _ready() -> void:
+	_debug_errors()
 
-var path_points = {}  ##Dictionary that contains all the points on a path
+func _debug_errors() -> void:
+	if get_child_count() < 1:
+		push_warning("{node}: Partol node needs child node".format({"node": self.name}))
+		return
+	for i in get_children():
+		if i is not enemy:
+			push_warning("%s is not an enemy node" %i.name)
+			return
 
 func get_path_points(): ##Fills path_point with every point on the line2d, and gives them a dictionary number
 	var digit : int = 0 #Number that is given to each point in path_points as the key
