@@ -110,7 +110,7 @@ enemy_ = NodePath("../..")
 metadata/_custom_type_script = "uid://b5lqognjyej6y"
 
 [node name="detectionCast" type="RayCast2D" parent="." unique_id=1666046053]
-collision_mask = 9
+collision_mask = 2057
 
 [node name="DashArea" type="Area2D" parent="." unique_id=1430133035]
 collision_mask = 9

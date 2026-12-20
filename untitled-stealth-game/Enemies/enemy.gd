@@ -8,7 +8,7 @@ var navigating : bool = true
 
 @export_category("Set Up Nodes")
 @export var nav2d : NavigationAgent2D
-@export var partol_path : Partol_Path
+@export var partol_path : Partol
 @export var target : Node2D
 @export var detection_cast : RayCast2D
 @export var detection_area : Area2D

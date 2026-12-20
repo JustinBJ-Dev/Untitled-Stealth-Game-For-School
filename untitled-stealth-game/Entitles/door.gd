@@ -8,7 +8,7 @@ var lock_pickable : bool = false
 @onready var lock_bar = $ProgressBar
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if lock_bar.value >= 95:
 		turn_off()
 	

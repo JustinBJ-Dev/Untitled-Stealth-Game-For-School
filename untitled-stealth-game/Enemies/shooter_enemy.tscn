@@ -131,20 +131,20 @@ metadata/_custom_type_script = "uid://b5lqognjyej6y"
 
 [node name="Shooting" type="Node" parent="StateMachine" unique_id=1262816088 node_paths=PackedStringArray("shootingArea", "Search", "enemy_")]
 script = ExtResource("7_3hssh")
-cooldown_timer_wait_time = 1.0
-visual_timer_wait_time = 0.01
-shootingArea = NodePath("../../ShootArea")
-Bullet = ExtResource("8_f62cg")
 numberOf_Shots = 2
 timeBetween_Shots = 3
+cooldown_timer_wait_time = 1.0
 shotDamage = 1.0
-numberOf_blinks = 0
 on_enter_shoot = true
+numberOf_blinks = 0
+visual_timer_wait_time = 0.01
+Bullet = ExtResource("8_f62cg")
+shootingArea = NodePath("../../ShootArea")
 Search = NodePath("../Chasing")
 enemy_ = NodePath("../..")
 
 [node name="detectionCast" type="RayCast2D" parent="." unique_id=649054031]
-collision_mask = 9
+collision_mask = 2059
 
 [node name="Label" type="Label" parent="." unique_id=929816174]
 offset_left = -16.0

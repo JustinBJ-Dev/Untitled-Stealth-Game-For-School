@@ -73,18 +73,18 @@ metadata/_custom_type_script = "uid://b5lqognjyej6y"
 
 [node name="Shoot" type="Node" parent="StateMachine" unique_id=1083955261 node_paths=PackedStringArray("Search", "enemy_")]
 script = ExtResource("5_pamp8")
-cooldown_timer_wait_time = 1.5
-Bullet = ExtResource("6_vll7h")
 numberOf_Shots = 2
 timeBetween_Shots = 7
+cooldown_timer_wait_time = 1.5
 shotDamage = 1.0
 numberOf_blinks = 2
+Bullet = ExtResource("6_vll7h")
 Search = NodePath("../Searching")
 enemy_ = NodePath("../..")
 metadata/_custom_type_script = "uid://b5lqognjyej6y"
 
 [node name="detectionCast" type="RayCast2D" parent="." unique_id=1666046053]
-collision_mask = 9
+collision_mask = 2057
 
 [node name="DashArea" type="Area2D" parent="." unique_id=1430133035]
 visible = false
