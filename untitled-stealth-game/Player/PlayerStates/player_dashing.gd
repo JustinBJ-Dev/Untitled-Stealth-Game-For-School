@@ -13,6 +13,8 @@ var sound : Sound
 
 
 func enter_state() -> void:
+	Sfx.play_sound("Dash")
+	
 	dashingTimer = Timer.new()
 	dashingTimer.set_wait_time(wait_time)
 	add_child(dashingTimer)

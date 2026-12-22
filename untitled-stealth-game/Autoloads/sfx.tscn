@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://desr0l1empsp5"]
+
+[ext_resource type="Script" uid="uid://sj6wi8vntiyy" path="res://Autoloads/sfx.gd" id="1_oh1md"]
+[ext_resource type="AudioStream" uid="uid://b2sn84ti8uaf6" path="res://Sound/prototype/mgs_smallstep.wav" id="2_fieig"]
+[ext_resource type="AudioStream" uid="uid://c5v0w6tc27oak" path="res://Sound/prototype/mgs_step.wav" id="3_8b263"]
+[ext_resource type="AudioStream" uid="uid://c47n50hydy2gd" path="res://Sound/prototype/mgs_lockpick.wav" id="4_lhj6n"]
+[ext_resource type="AudioStream" uid="uid://cmll48mjgp4pl" path="res://Sound/prototype/mgs_heard.wav" id="5_nsyin"]
+[ext_resource type="AudioStream" uid="uid://ds1nqj15hpk2v" path="res://Sound/prototype/mgs_alert.wav" id="6_247dm"]
+[ext_resource type="AudioStream" uid="uid://c2fbuxe70q4l3" path="res://Sound/prototype/mgs_shot.wav" id="7_wj6nw"]
+[ext_resource type="AudioStream" uid="uid://b4x1ovagi7jqy" path="res://Sound/prototype/keyGot.wav" id="8_8b263"]
+[ext_resource type="AudioStream" uid="uid://rbiug4yli6l2" path="res://Sound/prototype/star.wav" id="9_lhj6n"]
+[ext_resource type="AudioStream" uid="uid://cnme5x2h4ves0" path="res://Sound/prototype/mgs_wallhit.wav" id="10_lhj6n"]
+[ext_resource type="AudioStream" uid="uid://cxs8q5dsilgwi" path="res://Sound/prototype/mgs_shothit.wav" id="11_nsyin"]
+[ext_resource type="AudioStream" uid="uid://d4fj2tyk4ye4g" path="res://Sound/prototype/hitHurt.wav" id="12_247dm"]
+[ext_resource type="AudioStream" uid="uid://b1lhvtd6rijvn" path="res://Sound/prototype/mgs_enemydash.wav" id="13_wj6nw"]
+[ext_resource type="AudioStream" uid="uid://ctn5byia7w3a0" path="res://Sound/prototype/mgs_doorBreak.wav" id="14_exihc"]
+
+[node name="SFX" type="Node" unique_id=1593244420]
+script = ExtResource("1_oh1md")
+
+[node name="Step" type="AudioStreamPlayer" parent="." unique_id=1920945673]
+stream = ExtResource("2_fieig")
+
+[node name="Dash" type="AudioStreamPlayer" parent="." unique_id=1500256268]
+stream = ExtResource("3_8b263")
+
+[node name="Lockpick" type="AudioStreamPlayer" parent="." unique_id=1010250387]
+stream = ExtResource("4_lhj6n")
+volume_db = -20.0
+
+[node name="Heard" type="AudioStreamPlayer" parent="." unique_id=1418319721]
+stream = ExtResource("5_nsyin")
+
+[node name="Alert" type="AudioStreamPlayer" parent="." unique_id=1476913482]
+stream = ExtResource("6_247dm")
+volume_db = -7.0
+
+[node name="Shot" type="AudioStreamPlayer" parent="." unique_id=105459124]
+stream = ExtResource("7_wj6nw")
+
+[node name="Key" type="AudioStreamPlayer" parent="." unique_id=1157402223]
+stream = ExtResource("8_8b263")
+
+[node name="Star" type="AudioStreamPlayer" parent="." unique_id=1699948438]
+stream = ExtResource("9_lhj6n")
+
+[node name="Wallhit" type="AudioStreamPlayer" parent="." unique_id=1369712489]
+stream = ExtResource("10_lhj6n")
+
+[node name="Shothit" type="AudioStreamPlayer" parent="." unique_id=925477292]
+stream = ExtResource("11_nsyin")
+
+[node name="hitHurt" type="AudioStreamPlayer" parent="." unique_id=2058943368]
+stream = ExtResource("12_247dm")
+
+[node name="enemyDash" type="AudioStreamPlayer" parent="." unique_id=1446685467]
+stream = ExtResource("13_wj6nw")
+
+[node name="doorBreak" type="AudioStreamPlayer" parent="." unique_id=496880528]
+stream = ExtResource("14_exihc")

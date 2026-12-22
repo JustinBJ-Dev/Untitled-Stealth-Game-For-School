@@ -49,6 +49,8 @@ func _ready() -> void:
 
 func enter_state() -> void:
 	
+	Sfx.play_sound("Heard")
+	
 	enemy_.navigating = false
 	enemy_.reset_velocity()
 	at_point = false

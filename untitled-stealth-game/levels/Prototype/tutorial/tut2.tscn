@@ -88,6 +88,7 @@ visualRotation = 270.0
 [node name="Items" type="Node" parent="." unique_id=742975273]
 
 [node name="Item" parent="Items" unique_id=1206623203 instance=ExtResource("7_rut4d")]
+position = Vector2(1272, 355)
 
 [node name="Stars" type="Node" parent="." unique_id=1521828735]
 

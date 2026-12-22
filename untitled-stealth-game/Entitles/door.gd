@@ -9,9 +9,14 @@ var lock_pickable : bool = false
 
 var sound : Sound
 
+var lockPicked
+
 func _process(_delta: float) -> void:
-	if lock_bar.value >= 95:
+	if lock_bar.value >= 95 && !lockPicked:
+		Sfx.play_sound("Lockpick")
+		lockPicked = true
 		turn_off()
+	
 	
 	if Input.is_action_pressed("input_act"):
 		if _determine_pickable():
@@ -22,6 +27,7 @@ func _process(_delta: float) -> void:
 		lock_bar.visible = false
 
 func _on_hurt_box_took_hit(_hit: Attack) -> void:
+	Sfx.play_sound('doorBreak')
 	play_sound()
 	turn_off()
 	

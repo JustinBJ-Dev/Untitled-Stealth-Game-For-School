@@ -148,6 +148,7 @@ func shoot() -> void:
 	temp.set("rotation", enemy_.visual.rotation + deg_to_rad(enemy_.visualRotation))
 	enemy_.add_sibling(temp)
 	
+	Sfx.play_sound("Shot")
 	play_sound()
 
 func play_sound() -> void:

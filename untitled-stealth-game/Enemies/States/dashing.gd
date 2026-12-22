@@ -12,6 +12,8 @@ var dashingTimer : Timer
 
 
 func enter_state() -> void:
+	Sfx.play_sound("enemyDash")
+	
 	enemy_.set_collision_mask_value(1, false)
 	enemy_.hitBox.disabled = false
 	

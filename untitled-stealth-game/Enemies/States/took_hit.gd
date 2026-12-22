@@ -25,8 +25,11 @@ func _ready() -> void:
 	visualTimer.timeout.connect(visualTimer_Timeout)
 
 func enter_state() -> void:
+	Sfx.play_sound("hitHurt")
+	
 	visualTimer.start()
 	stateTimer.start()
+	
 	
 	visual_elements = enemy_.rotation
 	enemy_.navigating = false

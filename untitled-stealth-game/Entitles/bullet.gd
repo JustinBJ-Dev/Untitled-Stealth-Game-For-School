@@ -19,6 +19,7 @@ func _process(delta):
 		queue_free()
 
 func _on_body_entered(_body):
+	Sfx.play_sound("Shothit")
 	play_sound()
 	queue_free()
 

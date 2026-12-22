@@ -38,6 +38,8 @@ func _ready() -> void:
 	navTimer.timeout.connect(nav_timeout)
 
 func enter_state() -> void:
+	Sfx.play_sound("Alert")
+	
 	can_not_chase = false
 	chase_wait_time = chaseTime
 	
@@ -75,6 +77,8 @@ func update(_delta: float) -> void:
 		can_not_chase = true
 
 func play_sound() -> void:
+	Sfx.play_sound("Step")
+	
 	sound = Sound.new()
 	sound.global_position = enemy_.global_position
 	add_sibling(sound)

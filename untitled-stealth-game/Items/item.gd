@@ -5,7 +5,7 @@ class_name Item extends CharacterBody2D
 
 @onready var hitbox : HitBox = $HitBox
 
-var health : int = 3
+var health : int = 100
 
 var pickedUp : bool = false
 var pickUp_Point : Marker2D
@@ -47,6 +47,7 @@ func collision_logic(collision):
 	if collision:
 		if !pickedUp && velocity.length() >= 150:
 			sound = Sound.new()
+			Sfx.play_sound('Wallhit')
 			sound.global_position = self.global_position
 			add_sibling(sound)
 		

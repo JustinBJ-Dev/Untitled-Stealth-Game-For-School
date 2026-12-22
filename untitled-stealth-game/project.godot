@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SceneLoader="*uid://lef31tuj6fg4"
 LevelStats="*uid://do0epvt5uihe6"
+Sfx="*uid://desr0l1empsp5"
 
 [display]
 
