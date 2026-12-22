@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Untitled Stealth Game"
-run/main_scene="uid://gbjgahhrqigk"
+run/main_scene="uid://cqlhcbe3u511h"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -34,6 +34,7 @@ player=""
 pick_up_point=""
 soundmaker=""
 recieves_trigger=""
+muted=""
 
 [input]
 

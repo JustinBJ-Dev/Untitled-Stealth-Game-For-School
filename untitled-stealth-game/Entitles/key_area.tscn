@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://2oedjsfhg5ln"]
 
 [ext_resource type="Script" uid="uid://bievl3kms3bvd" path="res://Entitles/key_area.gd" id="1_0yhfg"]
+[ext_resource type="Texture2D" uid="uid://dusaa0rf14sqo" path="res://Lighting/spotlight.png" id="2_nifh5"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_p7o00"]
 
@@ -11,11 +12,16 @@ radius = 16.0
 script = ExtResource("1_0yhfg")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1017148783]
+modulate = Color(0, 1, 1, 1)
 rotation = 0.7853982
 scale = Vector2(16, 16)
 mesh = SubResource("QuadMesh_p7o00")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=339171205]
 shape = SubResource("CircleShape2D_p7o00")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2012177325]
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("2_nifh5")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

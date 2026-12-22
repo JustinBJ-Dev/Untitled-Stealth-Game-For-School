@@ -7,6 +7,7 @@ var lock_pickable : bool = false
 @onready var lock_area = $LockPick_Area
 @onready var lock_bar = $ProgressBar
 
+var sound : Sound
 
 func _process(_delta: float) -> void:
 	if lock_bar.value >= 95:
@@ -21,8 +22,14 @@ func _process(_delta: float) -> void:
 		lock_bar.visible = false
 
 func _on_hurt_box_took_hit(_hit: Attack) -> void:
+	play_sound()
 	turn_off()
 	
+
+func play_sound() -> void:
+	sound = Sound.new()
+	sound.global_position = self.global_position
+	add_sibling(sound)
 
 func _determine_pickable() -> bool:
 	for i in lock_area.get_overlapping_bodies():

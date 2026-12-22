@@ -31,6 +31,8 @@ height = 32.0
 
 [node name="player" type="CharacterBody2D" unique_id=1967735014 node_paths=PackedStringArray("healthBar", "energyBar") groups=["player"]]
 visibility_layer = 2
+z_index = 5
+y_sort_enabled = true
 collision_mask = 8
 script = ExtResource("1_onrkg")
 healthBar = NodePath("Player UI/Control/HBoxContainer/VBoxContainer/HealthBar")
@@ -75,6 +77,7 @@ script = ExtResource("6_od3ui")
 player_node = NodePath("..")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=1614576902]
+modulate = Color(0, 1, 0.7019608, 1)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Visuals" unique_id=1059612354]
 position = Vector2(19.999998, 0)
@@ -149,8 +152,8 @@ size_flags_vertical = 0
 
 [node name="HealthBar" type="ProgressBar" parent="Player UI/Control/HBoxContainer/VBoxContainer" unique_id=1414577101]
 layout_mode = 2
-max_value = 10.0
-value = 3.0
+max_value = 1.0
+value = 1.0
 
 [node name="energyBar" type="ProgressBar" parent="Player UI/Control/HBoxContainer/VBoxContainer" unique_id=1552292202]
 layout_mode = 2

@@ -17,16 +17,19 @@ collision_layer = 4096
 script = ExtResource("1_i215b")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1753862380]
+modulate = Color(1, 1, 0, 1)
 position = Vector2(-9.536743e-07, 7.75)
 scale = Vector2(47.999996, 16.5)
 mesh = SubResource("PrismMesh_pj23d")
 
 [node name="MeshInstance2D2" type="MeshInstance2D" parent="." unique_id=1080686013]
+modulate = Color(1, 1, 0, 1)
 rotation = 3.1415927
 scale = Vector2(31.999998, 31.999998)
 mesh = SubResource("PrismMesh_p7o00")
 
 [node name="MeshInstance2D3" type="MeshInstance2D" parent="." unique_id=1405834278]
+modulate = Color(1, 1, 0, 1)
 position = Vector2(0, 15.999999)
 scale = Vector2(32.000004, 26.809729)
 mesh = SubResource("PrismMesh_wew43")

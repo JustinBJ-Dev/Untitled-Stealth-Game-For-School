@@ -12,14 +12,13 @@ var keys : Array
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	LevelStats.current_stars = 0
 	
-	door.levelFinished.connect(change_scene)
 	
 	for i in get_all_children(self):
 		if i is Star:
 			stars.append(i)
 			i.star_collected.connect(new_star_collected)
+			LevelStats.overall_stars += 1
 		if i is Door:
 			doors.append(i)
 		if i is Key:
@@ -42,6 +41,5 @@ func new_star_collected() ->void:
 	LevelStats.current_stars = stars_collected
 
 func change_scene() -> void:
-	print("Level")
 	SceneLoader.load_scene(NextScene)
 	pass

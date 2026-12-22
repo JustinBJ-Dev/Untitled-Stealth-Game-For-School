@@ -3,6 +3,7 @@ extends EnemyState
 var navTimer : Timer
 var lookTimer : Timer
 var waitTimer : Timer
+var interestTimer : Timer
 var target_point : Marker2D
 
 var rotation_tween : Tween
@@ -14,6 +15,7 @@ var start_following : bool = false
 @export var enemy_speed : int = 100
 @export var naviagation_timer_wait_time : float = 0.1
 @export var look_timer_wait_time : float = 2
+@export var interest_wait_time : float = 5
 
 @export_category("States")
 @export var Chasing : State
@@ -37,6 +39,11 @@ func _ready() -> void:
 	add_child(waitTimer)
 	waitTimer.timeout.connect(waitTimeout)
 	
+	interestTimer = Timer.new()
+	interestTimer.set_wait_time(interest_wait_time)
+	add_child(interestTimer)
+	interestTimer.timeout.connect(interestTimeout)
+	
 	target_point = Marker2D.new()
 	add_child(target_point)
 
@@ -48,6 +55,7 @@ func enter_state() -> void:
 	start_following = false
 	navTimer.start()
 	waitTimer.start()
+	interestTimer.start()
 	enemy_.SPEED = enemy_speed
 
 func physics_update(_delta: float) -> void:
@@ -94,8 +102,12 @@ func waitTimeout() -> void:
 func lookTimeout() -> void:
 	switch_to(FollowPath)
 
+func interestTimeout() -> void:
+	switch_to(FollowPath)
+
 func exit_state() -> void:
 	if rotation_tween:
 		rotation_tween.stop()
 	lookTimer.stop()
 	navTimer.stop()
+	interestTimer.stop()

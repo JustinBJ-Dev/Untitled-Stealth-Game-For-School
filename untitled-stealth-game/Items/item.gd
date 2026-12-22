@@ -5,7 +5,7 @@ class_name Item extends CharacterBody2D
 
 @onready var hitbox : HitBox = $HitBox
 
-var health : int = 5
+var health : int = 3
 
 var pickedUp : bool = false
 var pickUp_Point : Marker2D
@@ -34,7 +34,7 @@ func pickUp_logic():
 			self.global_transform = pickUp_Point.global_transform
 			hitbox.disabled = true
 	else:
-		if velocity.length() <= 50:
+		if velocity.length() <= 150:
 			hitbox.disabled = true
 			if health == 0:
 				queue_free()
@@ -45,7 +45,7 @@ func pickUp_logic():
 
 func collision_logic(collision):
 	if collision:
-		if !pickedUp:
+		if !pickedUp && velocity.length() >= 150:
 			sound = Sound.new()
 			sound.global_position = self.global_position
 			add_sibling(sound)

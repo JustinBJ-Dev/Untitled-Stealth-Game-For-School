@@ -28,6 +28,17 @@ polygon = PackedVector2Array(608, 128, 648, 128, 648, 512, 608, 512)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p7o00"]
 size = Vector2(40, 384)
 
+[sub_resource type="QuadMesh" id="QuadMesh_xiop4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xiop4"]
+size = Vector2(20, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqy6c"]
+size = Vector2(20, 82)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_p7o00"]
+polygon = PackedVector2Array(-8, -40, -8, 40, 8, 40, 8, -40)
+
 [node name="Test" type="Node2D" unique_id=1374419755 node_paths=PackedStringArray("door")]
 script = ExtResource("1_xersf")
 door = NodePath("Door")
@@ -92,14 +103,32 @@ position = Vector2(1008, 196)
 partol_path = NodePath("..")
 
 [node name="dashingEnemy" parent="Partol" unique_id=1369649150 node_paths=PackedStringArray("partol_path") instance=ExtResource("8_77dp3")]
-position = Vector2(768, 193)
+position = Vector2(688, 72)
 partol_path = NodePath("..")
 
 [node name="Item" parent="." unique_id=1206623203 instance=ExtResource("7_vbegm")]
+z_index = 0
 position = Vector2(344, 240)
+
+[node name="MeshInstance2D" parent="Item" index="0" unique_id=1045466954]
+position = Vector2(1.495523e-07, 1.335144e-05)
+scale = Vector2(16.018145, 80.00001)
+mesh = SubResource("QuadMesh_xiop4")
+
+[node name="CollisionShape2D" parent="Item" index="1" unique_id=1472827102]
+shape = SubResource("RectangleShape2D_xiop4")
+
+[node name="CollisionShape2D" parent="Item/HitBox" parent_id_path=PackedInt32Array(1206623203, 1654239027) index="0" unique_id=702062200]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_yqy6c")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Item" unique_id=580478861]
+occluder = SubResource("OccluderPolygon2D_p7o00")
 
 [node name="Star" parent="." unique_id=1702600007 instance=ExtResource("8_ehkex")]
 position = Vector2(1040, 414)
 
 [node name="Door" parent="." unique_id=466779108 instance=ExtResource("10_00tp4")]
 position = Vector2(-213, -317)
+
+[editable path="Item"]

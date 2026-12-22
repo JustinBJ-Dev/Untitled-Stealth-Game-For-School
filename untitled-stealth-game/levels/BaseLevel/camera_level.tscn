@@ -21,7 +21,7 @@ agent_radius = 24.0
 
 [node name="BaseLevel" type="Node2D" unique_id=532202032 node_paths=PackedStringArray("door")]
 script = ExtResource("1_sqch3")
-door = NodePath("Door")
+door = NodePath("portal")
 NextScene = &"uid://bccm00g6m5xoe"
 metadata/_edit_lock_ = true
 
@@ -78,7 +78,7 @@ metadata/_custom_type_script = "uid://h4i2gpigi1o7"
 
 [node name="Star3" parent="Stars" unique_id=263491123 instance=ExtResource("8_nujb8")]
 
-[node name="Door" parent="." unique_id=466779108 instance=ExtResource("9_yixja")]
+[node name="portal" parent="." unique_id=466779108 instance=ExtResource("9_yixja")]
+next_level = &"uid://bccm00g6m5xoe"
 
 [node name="KeyArea" parent="." unique_id=79135221 instance=ExtResource("10_fsfyf")]
-position = Vector2(1656, 288)

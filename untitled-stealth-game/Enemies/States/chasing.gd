@@ -23,6 +23,7 @@ var sound : Sound
 @export_subgroup("Nodes")
 @export var detectionCast : RayCast2D
 @export var closeTo_Area : Area2D
+@export var closeTo_Distance : int = 192
 
 @export_category("States")
 @export var Idle : State
@@ -84,6 +85,8 @@ func handle_dash() -> void:
 			for i in closeTo_Area.get_overlapping_areas():
 				if i.is_in_group("player") == true:
 					switch_to(Dashing)
+		elif enemy_.global_position.distance_to(enemy_.player_node.global_position) < closeTo_Distance:
+			switch_to(Dashing)
 
 func is_detecting_player() -> void:
 	if enemy_.is_detecting_player != true:

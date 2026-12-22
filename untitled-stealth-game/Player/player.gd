@@ -13,7 +13,7 @@ var camera_can_move : bool = false
 var playerDirection : Vector2
 var player_input  : Vector2
 
-var player_health : float = 10.0: set = take_damage
+var player_health : float = 1: set = take_damage
 var player_energy : float = 100
 
 var has_items : bool = true

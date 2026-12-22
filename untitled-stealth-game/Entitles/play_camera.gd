@@ -4,7 +4,7 @@ extends Node2D
 
 var target : player
 
-var line_color : Color
+var line_color : Color = Color.RED
 @export var play_visible: bool = true:
 	set(value):
 		play_visible = value
@@ -16,25 +16,25 @@ var line_color : Color
 		queue_redraw()
 
 @export_category("Limits")
-@export var left_limit: float = 0:
+@export var left_limit: int = 0:
 	set(value):
 		left_limit = value
 		_set_line_positions()
 		queue_redraw()
 
-@export var top_limit: float = 0:
+@export var top_limit: int = 0:
 	set(value):
 		top_limit = value
 		_set_line_positions()
 		queue_redraw()
 
-@export var right_limit: float = 1152:
+@export var right_limit: int = 1152:
 	set(value):
 		right_limit = value
 		_set_line_positions()
 		queue_redraw()
 
-@export var bottom_limit: float = 648:
+@export var bottom_limit: int = 648:
 	set(value):
 		bottom_limit = value
 		_set_line_positions()

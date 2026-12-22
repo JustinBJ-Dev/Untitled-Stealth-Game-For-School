@@ -118,6 +118,7 @@ naviagation_timer_wait_time = 0.25
 dashing_timer_wait_time = 1.0
 detectionCast = NodePath("../../detectionCast")
 closeTo_Area = NodePath("../../ShootArea")
+closeTo_Distance = 576
 Idle = NodePath("../FollowPath")
 Dashing = NodePath("../Shooting")
 enemy_ = NodePath("../..")
@@ -163,7 +164,6 @@ shape = SubResource("CircleShape2D_wi2ny")
 [node name="ShootArea" type="Area2D" parent="." unique_id=403997307]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ShootArea" unique_id=1627938032]
-visible = false
 shape = SubResource("CircleShape2D_p7o00")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=808045499]
