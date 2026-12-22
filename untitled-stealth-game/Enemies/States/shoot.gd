@@ -66,6 +66,7 @@ func enter_state() -> void:
 	targetPoint = enemy_.target.global_position
 	
 	line.add_point(enemyPoint)
+	line.modulate = Color(0.0, 0.431, 1.0)
 	
 	blinks = 0
 	shotsLeft = 0
@@ -160,11 +161,7 @@ func cooldownTimeout() -> void:
 
 func visualTimer_Timeout() -> void:
 	if blinks < numberOf_blinks:
-		line.modulate = Color(0.0, 0.431, 1.0)
-		if line.visible == true:
-			line.visible = false
-		elif line.visible == false:
-			line.visible = true
+		line.modulate = Color(1.0, 0.0, 0.0, 1.0)
 		start_visuals = false
 		blinks += 1
 	else:

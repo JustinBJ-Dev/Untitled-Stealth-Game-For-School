@@ -12,7 +12,7 @@ func _process(_delta: float) -> void:
 	if lock_bar.value >= 95:
 		turn_off()
 	
-	if Input.is_action_pressed("input_interact"):
+	if Input.is_action_pressed("input_act"):
 		if _determine_pickable():
 			lock_bar.value += 0.5
 			lock_bar.visible = true

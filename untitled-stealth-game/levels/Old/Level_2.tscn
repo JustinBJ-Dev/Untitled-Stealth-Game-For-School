@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cg6c87bmislur" path="res://Items/item.tscn" id="8_olj7j"]
 [ext_resource type="PackedScene" uid="uid://dj6ebimynnh4o" path="res://Enemies/turret_enemy.tscn" id="8_t58kp"]
 [ext_resource type="PackedScene" uid="uid://b5hn5guoojx3x" path="res://Entitles/star.tscn" id="9_2lwbl"]
+[ext_resource type="PackedScene" uid="uid://2oedjsfhg5ln" path="res://Entitles/key_area.tscn" id="11_i37fg"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_0rg8l"]
 vertices = PackedVector2Array(1128, 624, 24, 624, 24, 600, 856, 600, 1128, 24, 856, 472, 600, 472, 600, 536, 584, 536, 584, 472, 392, 472, 392, 536, 376, 536, 376, 472, 184, 472, 184, 536, 168, 536, 168, 472, 40, 472, 40, 376, 856, 232, 24, 376, 24, 232, 856, 168, 24, 24, 24, 168)
@@ -19,10 +20,9 @@ source_geometry_mode = 1
 source_geometry_group_name = &"navigation_collision"
 agent_radius = 24.0
 
-[node name="BaseLevel" type="Node2D" unique_id=532202032 node_paths=PackedStringArray("door", "background")]
+[node name="BaseLevel" type="Node2D" unique_id=532202032 node_paths=PackedStringArray("door")]
 script = ExtResource("1_ljito")
 door = NodePath("Door")
-background = NodePath("Sprite2D")
 NextScene = &"uid://ubyw4vykgd5c"
 metadata/_edit_lock_ = true
 
@@ -57,6 +57,7 @@ position = Vector2(32, 616)
 
 [node name="Partol" type="Line2D" parent="." unique_id=1481712036]
 width = 5.0
+default_color = Color(0, 1, 0, 1)
 script = ExtResource("6_lthvf")
 metadata/_custom_type_script = "uid://h4i2gpigi1o7"
 metadata/_edit_lock_ = true
@@ -90,3 +91,6 @@ position = Vector2(112, 112)
 
 [node name="Star3" parent="." unique_id=263491123 instance=ExtResource("9_2lwbl")]
 position = Vector2(1024, 112)
+
+[node name="KeyArea" parent="." unique_id=79135221 instance=ExtResource("11_i37fg")]
+position = Vector2(264, 336)

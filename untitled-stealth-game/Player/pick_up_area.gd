@@ -4,14 +4,16 @@ extends Area2D
 var itemPickedUp : bool = false
 
 var item : Item
-var hasitem : bool = false
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("input_interact"):
 		if itemPickedUp == false:
 			pick_up()
-		elif  itemPickedUp == true:
+		else:
 			throw()
+	if Input.is_action_just_pressed("input_act"):
+		if itemPickedUp:
+			drop()
 	pass
 
 func pick_up() -> void:
@@ -22,6 +24,10 @@ func pick_up() -> void:
 				itemPickedUp = true
 				item = i
 		pass
+
+func drop() -> void:
+	item.drop()
+	itemPickedUp = false
 
 func throw() -> void:
 	

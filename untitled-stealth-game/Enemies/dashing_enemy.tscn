@@ -192,7 +192,6 @@ metadata/_edit_lock_ = true
 shape = SubResource("CapsuleShape2D_hxrvi")
 
 [node name="SoundArea" type="Area2D" parent="." unique_id=817261145]
-visible = false
 script = ExtResource("13_k6jgc")
 metadata/_custom_type_script = "uid://1luamwpusv0q"
 

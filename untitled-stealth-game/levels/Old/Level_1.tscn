@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://d2gkci8gyruaw" path="res://addons/Partol Points Plugin/partol_logic.tscn" id="7_r1876"]
 [ext_resource type="PackedScene" uid="uid://cg6c87bmislur" path="res://Items/item.tscn" id="8_y643u"]
 [ext_resource type="PackedScene" uid="uid://b5hn5guoojx3x" path="res://Entitles/star.tscn" id="9_4wmhd"]
+[ext_resource type="PackedScene" uid="uid://2oedjsfhg5ln" path="res://Entitles/key_area.tscn" id="10_4t3wk"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_0rg8l"]
 vertices = PackedVector2Array(1128.2891, 624, 24, 624, 24, 24, 1135.7031, 24)
@@ -18,10 +19,9 @@ source_geometry_mode = 1
 source_geometry_group_name = &"navigation_collision"
 agent_radius = 24.0
 
-[node name="BaseLevel" type="Node2D" unique_id=532202032 node_paths=PackedStringArray("door", "background")]
+[node name="BaseLevel" type="Node2D" unique_id=532202032 node_paths=PackedStringArray("door")]
 script = ExtResource("1_f68xm")
 door = NodePath("Door")
-background = NodePath("Sprite2D")
 NextScene = &"uid://c50vgqfbiw2nu"
 metadata/_edit_lock_ = true
 
@@ -56,6 +56,7 @@ position = Vector2(128, 344)
 [node name="Partol" type="Line2D" parent="." unique_id=1481712036]
 position = Vector2(-8, 0)
 width = 5.0
+default_color = Color(0, 1, 0, 1)
 script = ExtResource("6_qo8t7")
 metadata/_custom_type_script = "uid://h4i2gpigi1o7"
 metadata/_edit_lock_ = true
@@ -75,3 +76,6 @@ position = Vector2(128, 128)
 
 [node name="Star3" parent="." unique_id=263491123 instance=ExtResource("9_4wmhd")]
 position = Vector2(1024, 360)
+
+[node name="KeyArea" parent="." unique_id=79135221 instance=ExtResource("10_4t3wk")]
+position = Vector2(440, 328)

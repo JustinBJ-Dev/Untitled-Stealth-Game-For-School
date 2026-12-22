@@ -5,6 +5,10 @@ extends PlayerState
 
 @export var FRICTION : float = 0.75
 
+
+func enter_state() -> void:
+	player_.camera_can_move = true
+
 func update(_delta: float) -> void:
 	if player_.dirX != 0 or player_.dirY != 0:
 		switch_state.emit(Run_State)
@@ -16,3 +20,6 @@ func update(_delta: float) -> void:
 func physics_update(_delta: float) -> void:
 	player_.velocity.x = lerp(player_.velocity.x, 0.0, FRICTION)
 	player_.velocity.y = lerp(player_.velocity.y, 0.0, FRICTION)
+
+func exit_state() -> void:
+	player_.camera_can_move = false

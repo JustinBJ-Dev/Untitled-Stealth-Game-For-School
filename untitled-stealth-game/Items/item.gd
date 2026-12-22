@@ -55,6 +55,15 @@ func collision_logic(collision):
 		
 		velocity = velocity.bounce(collision.get_normal())
 
+func drop():
+	
+	direction = Vector2(cos(rotation),sin(rotation)).normalized()
+	velocity = 100 * direction
+	
+	
+	pickedUp = false
+	
+
 func throw():
 	direction = Vector2(cos(rotation),sin(rotation)).normalized()
 	velocity = speed * direction

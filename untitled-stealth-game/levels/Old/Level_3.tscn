@@ -36,7 +36,7 @@ position = Vector2(344, 0)
 position = Vector2(536, -256)
 
 [node name="Barrier3" parent="Level" unique_id=2043533376 instance=ExtResource("5_diqa7")]
-position = Vector2(536, 200)
+position = Vector2(536, 191)
 
 [node name="Door" parent="Level" unique_id=466779108 instance=ExtResource("4_s6haw")]
 
@@ -69,6 +69,7 @@ position = Vector2(96, 296)
 position = Vector2(-8, 0)
 points = PackedVector2Array(776, 64, 1096, 64, 1096, 192, 776, 192, 776, 64)
 width = 5.0
+default_color = Color(0, 1, 0, 1)
 script = ExtResource("6_4a30c")
 metadata/_custom_type_script = "uid://h4i2gpigi1o7"
 metadata/_edit_lock_ = true
@@ -77,12 +78,13 @@ metadata/_edit_lock_ = true
 
 [node name="dashingEnemy" parent="Partol/PartolLogic" unique_id=1369649150 node_paths=PackedStringArray("partol_path") instance=ExtResource("8_vj71x")]
 position = Vector2(776, 64)
-partol_path = NodePath("..")
+partol_path = NodePath("../..")
 
 [node name="Partol2" type="Line2D" parent="." unique_id=1936609378]
 position = Vector2(-8, 0)
 points = PackedVector2Array(776, 480, 1096, 480, 1096, 608, 776, 608, 776, 480)
 width = 5.0
+default_color = Color(0, 1, 0, 1)
 script = ExtResource("6_4a30c")
 metadata/_custom_type_script = "uid://h4i2gpigi1o7"
 metadata/_edit_lock_ = true
@@ -91,13 +93,14 @@ metadata/_edit_lock_ = true
 
 [node name="dashingEnemy" parent="Partol2/PartolLogic" unique_id=1993529068 node_paths=PackedStringArray("partol_path") instance=ExtResource("8_vj71x")]
 position = Vector2(1096, 608)
-partol_path = NodePath("..")
+partol_path = NodePath("../..")
 visualRotation = 180.0
 
 [node name="Partol3" type="Line2D" parent="." unique_id=86318627]
 position = Vector2(-8, 0)
 points = PackedVector2Array(776, 192, 1096, 192, 1096, 448, 776, 448, 776, 240)
 width = 5.0
+default_color = Color(0, 1, 0, 1)
 script = ExtResource("6_4a30c")
 metadata/_custom_type_script = "uid://h4i2gpigi1o7"
 metadata/_edit_lock_ = true
@@ -106,7 +109,7 @@ metadata/_edit_lock_ = true
 
 [node name="dashingEnemy" parent="Partol3/PartolLogic" unique_id=159188595 node_paths=PackedStringArray("partol_path") instance=ExtResource("8_vj71x")]
 position = Vector2(1096, 192)
-partol_path = NodePath("..")
+partol_path = NodePath("../..")
 visualRotation = 90.0
 
 [node name="Itens" type="Node" parent="." unique_id=742975273]

@@ -9,6 +9,11 @@
 [ext_resource type="Script" uid="uid://djydo5jc7afn8" path="res://Player/player_stats.gd" id="6_od3ui"]
 [ext_resource type="Script" uid="uid://djd3qb3vcbyb1" path="res://Entitles/HurtBox.gd" id="7_vtle1"]
 [ext_resource type="Script" uid="uid://f4kyv5drm2ie" path="res://Player/pick_up_area.gd" id="8_00tjw"]
+[ext_resource type="Texture2D" uid="uid://b1lytuelic1ml" path="res://icon.svg" id="10_x3vf3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t5fij"]
+radius = 8.0
+height = 32.0
 
 [sub_resource type="PrismMesh" id="PrismMesh_p7o00"]
 
@@ -19,14 +24,10 @@ radius = 40.0
 height = 80.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_od3ui"]
-radius = 8.0
-height = 48.0
+radius = 16.0
+height = 32.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p7o00"]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t5fij"]
-radius = 8.0
-height = 32.0
 
 [node name="player" type="CharacterBody2D" unique_id=1967735014 node_paths=PackedStringArray("healthBar", "energyBar") groups=["player"]]
 visibility_layer = 2
@@ -34,6 +35,12 @@ collision_mask = 8
 script = ExtResource("1_onrkg")
 healthBar = NodePath("Player UI/Control/HBoxContainer/VBoxContainer/HealthBar")
 energyBar = NodePath("Player UI/Control/HBoxContainer/VBoxContainer/energyBar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1875369770]
+visible = false
+position = Vector2(12, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_t5fij")
 
 [node name="StateMachine" type="Node" parent="." unique_id=557996560 node_paths=PackedStringArray("initail_state")]
 script = ExtResource("2_i3pqv")
@@ -88,9 +95,11 @@ shadow_enabled = true
 texture = ExtResource("5_sweqy")
 
 [node name="PickUp_Point" type="Marker2D" parent="." unique_id=1084360541 groups=["pick_up_point"]]
+visible = false
 position = Vector2(40, 0)
 
 [node name="PickUp_Area" type="Area2D" parent="." unique_id=196894545]
+visible = false
 collision_mask = 4
 script = ExtResource("8_00tjw")
 
@@ -105,11 +114,12 @@ script = ExtResource("7_vtle1")
 metadata/_custom_type_script = "uid://djd3qb3vcbyb1"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player_HurtBox" unique_id=456643397]
-position = Vector2(16, 0)
+position = Vector2(8, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_od3ui")
 
 [node name="DetectableArea" type="Area2D" parent="." unique_id=987679763 groups=["player"]]
+visible = false
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectableArea" unique_id=88319343]
@@ -150,9 +160,15 @@ size_flags_horizontal = 3
 layout_mode = 2
 text = "Health Bar"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1875369770]
-position = Vector2(12, 0)
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_t5fij")
+[node name="Camera_Point" type="Marker2D" parent="." unique_id=374097238]
+
+[node name="Camera2D" type="Camera2D" parent="Camera_Point" unique_id=1543806891]
+limit_smoothed = true
+position_smoothing_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera_Point" unique_id=82316764]
+visible = false
+modulate = Color(1, 1, 1, 0.29803923)
+texture = ExtResource("10_x3vf3")
 
 [connection signal="tookHit" from="Player_HurtBox" to="PlayerStats" method="_on_hurt_box_took_hit"]

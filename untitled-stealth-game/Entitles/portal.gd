@@ -2,12 +2,17 @@ class_name Door extends Area2D
 
 signal levelFinished
 
+@export var ID : String = &"Enter ID"
+@export var next_level : StringName = &"FILL ME"
+
 func open() -> void:
 	self.modulate = Color("7f7f7fff")
 	self.set_collision_mask_value(1, true)
 	pass
 
-
+func trigger_recieved(recieved) -> void:
+	if recieved == ID:
+		open()
 
 func _on_body_entered(_body: Node2D) -> void:
 	emit_signal("levelFinished")

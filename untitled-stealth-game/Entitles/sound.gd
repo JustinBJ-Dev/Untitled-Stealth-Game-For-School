@@ -26,7 +26,6 @@ func _ready() -> void:
 	area = CollisionShape2D.new()
 	add_child(area)
 	area.call_deferred("set_shape", circle)
-	#area.set_shape(circle)
 	
 	sound_sprite = Sprite2D.new()
 	sound_sprite.texture = load(sound_vfx_texture)

@@ -2,7 +2,7 @@
 class_name PlayCamera
 extends Node2D
 
-@export var target : player
+var target : player
 
 var line_color : Color
 @export var play_visible: bool = true:
@@ -15,8 +15,7 @@ var line_color : Color
 			line_color = Color.TRANSPARENT
 		queue_redraw()
 
-@export_category("Camera Settings")
-@export_group("Limits")
+@export_category("Limits")
 @export var left_limit: float = 0:
 	set(value):
 		left_limit = value
@@ -28,7 +27,7 @@ var line_color : Color
 		top_limit = value
 		_set_line_positions()
 		queue_redraw()
-		
+
 @export var right_limit: float = 1152:
 	set(value):
 		right_limit = value
@@ -59,10 +58,8 @@ func _ready() -> void:
 
 func _game_start() -> void:
 	get_center()
-	
+	target = get_tree().get_first_node_in_group("player")
 	_set_camera_limits()
-	if _target_in_limits():
-		camera.make_current()
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -71,20 +68,25 @@ func _process(delta: float) -> void:
 		_runtime(delta)
 
 func _in_engine(_delta):
+	#if global_position.x != left_limit:
+		#var left_right_distance = right_limit - left_limit
+		#left_limit = global_position.x
+		#right_limit = global_position.x + left_right_distance
+	#if global_position.y != top_limit:
+		#var top_bottom_distance = bottom_limit - top_limit
+		#top_limit = global_position.y
+		#bottom_limit = global_position.y + top_bottom_distance
 	pass
 
 func _runtime(_delta: float) -> void:
 	if target == null:
 		return
 	
-	camera.global_position = target.global_position
 	if _target_in_limits():
 		current = true
-		if !camera.is_current():
-			camera.make_current()
+		_set_camera_limits()
 	else:
 		current = false
-	pass
 
 func _draw() -> void:
 	if Engine.is_editor_hint():
@@ -108,12 +110,9 @@ func _set_line_positions() -> void:
 	right_line_pos =  self.global_position.x + right_limit
 	bottom_line_pos =  self.global_position.y + bottom_limit
 
-
 func _set_camera_limits() -> void:
+	target.camera.limit_left = left_line_pos
+	target.camera.limit_top = top_line_pos
+	target.camera.limit_right = right_line_pos
+	target.camera.limit_bottom = bottom_line_pos
 	
-	
-	camera.limit_left = left_line_pos
-	camera.limit_top = top_line_pos
-	camera.limit_right = right_line_pos
-	camera.limit_bottom = bottom_line_pos
-	pass

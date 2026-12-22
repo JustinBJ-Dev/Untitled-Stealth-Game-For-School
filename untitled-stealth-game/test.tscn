@@ -6,12 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://crefdijvsist3" path="res://Entitles/door.tscn" id="2_5tkv4"]
 [ext_resource type="Script" uid="uid://h4i2gpigi1o7" path="res://addons/Partol Points Plugin/Partol.gd" id="2_ppyta"]
 [ext_resource type="TileSet" uid="uid://b413unu3axh5k" path="res://Art/base_tile_set.tres" id="2_vbegm"]
-[ext_resource type="PackedScene" uid="uid://d2gkci8gyruaw" path="res://addons/Partol Points Plugin/partol_logic.tscn" id="3_ykrsh"]
 [ext_resource type="PackedScene" uid="uid://dxyt26p3vlbwj" path="res://Enemies/shooter_enemy.tscn" id="7_00tp4"]
 [ext_resource type="PackedScene" uid="uid://cg6c87bmislur" path="res://Items/item.tscn" id="7_vbegm"]
 [ext_resource type="PackedScene" uid="uid://unfnr5bqlyaj" path="res://Enemies/dashing_enemy.tscn" id="8_77dp3"]
 [ext_resource type="PackedScene" uid="uid://b5hn5guoojx3x" path="res://Entitles/star.tscn" id="8_ehkex"]
-[ext_resource type="Script" uid="uid://llhw48b2vrei" path="res://addons/Partol Points Plugin/Partol logic.gd" id="9_0m0f1"]
 [ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/portal.tscn" id="10_00tp4"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_37kl0"]
@@ -83,22 +81,17 @@ shape = SubResource("RectangleShape2D_p7o00")
 [node name="Partol" type="Line2D" parent="." unique_id=1581658198]
 points = PackedVector2Array(1024, 192, 768, 192, 768, 576, 520, 576, 520, 192, 200, 192, 520, 192, 520, 576, 768, 576, 768, 192, 1024, 192)
 width = 5.0
+default_color = Color(0, 1, 0, 1)
 script = ExtResource("2_ppyta")
 debug = true
 metadata/_custom_type_script = "uid://h4i2gpigi1o7"
 metadata/_edit_lock_ = true
 
-[node name="PartolLogic" parent="Partol" unique_id=835768422 instance=ExtResource("3_ykrsh")]
-
-[node name="ShooterEnemy" parent="Partol/PartolLogic" unique_id=735272569 node_paths=PackedStringArray("partol_path") instance=ExtResource("7_00tp4")]
+[node name="ShooterEnemy" parent="Partol" unique_id=735272569 node_paths=PackedStringArray("partol_path") instance=ExtResource("7_00tp4")]
 position = Vector2(1008, 196)
 partol_path = NodePath("..")
 
-[node name="Partol_Path" type="Node2D" parent="Partol" unique_id=1945702658]
-script = ExtResource("9_0m0f1")
-metadata/_custom_type_script = "uid://llhw48b2vrei"
-
-[node name="dashingEnemy" parent="Partol/Partol_Path" unique_id=1369649150 node_paths=PackedStringArray("partol_path") instance=ExtResource("8_77dp3")]
+[node name="dashingEnemy" parent="Partol" unique_id=1369649150 node_paths=PackedStringArray("partol_path") instance=ExtResource("8_77dp3")]
 position = Vector2(768, 193)
 partol_path = NodePath("..")
 

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://2oedjsfhg5ln"]
+
+[ext_resource type="Script" uid="uid://bievl3kms3bvd" path="res://Entitles/key_area.gd" id="1_0yhfg"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_p7o00"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p7o00"]
+radius = 16.0
+
+[node name="KeyArea" type="Area2D" unique_id=79135221]
+script = ExtResource("1_0yhfg")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1017148783]
+rotation = 0.7853982
+scale = Vector2(16, 16)
+mesh = SubResource("QuadMesh_p7o00")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=339171205]
+shape = SubResource("CircleShape2D_p7o00")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
