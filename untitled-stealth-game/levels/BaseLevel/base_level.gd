@@ -37,7 +37,6 @@ func get_all_children(in_node, array := []):
 
 func new_star_collected() ->void:
 	stars_collected += 1
-	LevelStats.overall_stars += 1
 	LevelStats.current_stars = stars_collected
 
 func change_scene() -> void:

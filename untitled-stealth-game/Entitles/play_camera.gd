@@ -85,6 +85,7 @@ func _runtime(_delta: float) -> void:
 	if _target_in_limits():
 		current = true
 		_set_camera_limits()
+		target.camera.enabled = true
 	else:
 		current = false
 

@@ -118,6 +118,7 @@ collision_mask = 9
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="DashArea" unique_id=734685663]
+visible = false
 shape = SubResource("CircleShape2D_pj23d")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=482335871]
@@ -165,7 +166,7 @@ collision_mask = 13
 metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Visuals/visionCone" unique_id=2138071926]
-polygon = PackedVector2Array(240.00006, -104.000015, 24.000006, -24.000004, 0, -56.000008, -40.000008, 0, 0, 56.000008, 24.000006, 24.000004, 232.00006, 104.000015, 272.00006, 64.00001, 320.00006, 0, 272.00006, -64.00001)
+polygon = PackedVector2Array(312.00006, -152.00002, 24.000006, -24.000004, 0, -56.000008, -40.000008, 0, 0, 56.000008, 24.000006, 24.000004, 312.00006, 152.00002, 368.0001, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1542579118]
 visible = false
@@ -175,6 +176,7 @@ scale = Vector2(1000, 1000)
 texture = ExtResource("7_vpsq7")
 
 [node name="Label" type="Label" parent="." unique_id=380862030]
+visible = false
 offset_left = -16.0
 offset_top = -40.0
 offset_right = 24.0
@@ -196,6 +198,7 @@ script = ExtResource("13_k6jgc")
 metadata/_custom_type_script = "uid://1luamwpusv0q"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SoundArea" unique_id=500448578]
+visible = false
 shape = SubResource("CircleShape2D_t5fij")
 
 [connection signal="tookHit" from="HurtBox" to="." method="_on_hurt_box_took_hit"]

@@ -166,6 +166,7 @@ text = "Health Bar"
 [node name="Camera_Point" type="Marker2D" parent="." unique_id=374097238]
 
 [node name="Camera2D" type="Camera2D" parent="Camera_Point" unique_id=1543806891]
+enabled = false
 limit_smoothed = true
 position_smoothing_enabled = true
 
