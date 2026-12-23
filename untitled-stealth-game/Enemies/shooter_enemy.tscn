@@ -163,6 +163,7 @@ offset_right = 24.0
 offset_bottom = -17.0
 
 [node name="SoundArea" type="Area2D" parent="." unique_id=1404081579]
+visible = false
 script = ExtResource("7_e7l4d")
 metadata/_custom_type_script = "uid://1luamwpusv0q"
 

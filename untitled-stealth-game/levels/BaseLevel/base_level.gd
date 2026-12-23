@@ -8,16 +8,22 @@ var keys : Array
 
 @export var door : Door
 
-@export var NextScene: StringName = &"FILL ME"
+@export var LevelName : String
+@export var CurrentLevel:  String
+@export var NextLevel: String
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+	if LevelStats.current_level.length() < 1:
+		LevelStats.current_level = CurrentLevel
+	if LevelStats.next_level.length() < 1:
+		LevelStats.next_level = NextLevel
+	if LevelStats.level_name.length() < 1:
+		LevelStats.level_name = LevelName
 	
 	for i in get_all_children(self):
 		if i is Star:
 			stars.append(i)
-			i.star_collected.connect(new_star_collected)
 			LevelStats.overall_stars += 1
 		if i is Door:
 			doors.append(i)
@@ -35,10 +41,6 @@ func get_all_children(in_node, array := []):
 		array = get_all_children(child, array)
 	return array
 
-func new_star_collected() ->void:
-	stars_collected += 1
-	LevelStats.current_stars = stars_collected
 
 func change_scene() -> void:
-	SceneLoader.load_scene(NextScene)
 	pass

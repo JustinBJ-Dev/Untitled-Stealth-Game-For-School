@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxjl6ybb5dlkc" path="res://control.gd" id="1_y8e3c"]
 
-[node name="Control" type="Control" unique_id=1570706598 node_paths=PackedStringArray("label")]
+[node name="Control" type="Control" unique_id=1570706598 node_paths=PackedStringArray("name_label", "score_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,19 +10,44 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_y8e3c")
-label = NodePath("VBoxContainer/Label2")
+name_label = NodePath("VBoxContainer/LevelName")
+score_label = NodePath("VBoxContainer/Score")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=895998435]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -25.0
+offset_right = 176.0
+offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1083998705]
+[node name="LevelName" type="Label" parent="VBoxContainer" unique_id=1083998705]
 layout_mode = 2
-text = "You've Completed the Prototype! THANK YOU"
+text = "Level Name"
+horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1304823210]
+[node name="Score" type="Label" parent="VBoxContainer" unique_id=1304823210]
 layout_mode = 2
+text = "9/9"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1916796148]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="AgainButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=2055354308]
+layout_mode = 2
+text = "Play Again"
+
+[node name="NextLevel" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1565620175]
+layout_mode = 2
+text = "Next Level"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/AgainButton" to="." method="_on_again_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/NextLevel" to="." method="_on_next_level_pressed"]

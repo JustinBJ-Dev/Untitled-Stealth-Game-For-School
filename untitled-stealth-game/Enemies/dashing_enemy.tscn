@@ -80,7 +80,7 @@ metadata/_custom_type_script = "uid://bww1i0uvfgc1w"
 [node name="Chasing" type="Node" parent="StateMachine" unique_id=617698607 node_paths=PackedStringArray("detectionCast", "closeTo_Area", "Idle", "Dashing", "enemy_", "parent")]
 script = ExtResource("3_55wc7")
 chaseTime = 200
-enemy_speed = 250
+enemy_speed = 350
 naviagation_timer_wait_time = 0.05
 dashing_timer_wait_time = 0.25
 detectionCast = NodePath("../../detectionCast")
