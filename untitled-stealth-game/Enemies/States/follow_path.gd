@@ -116,9 +116,6 @@ func _rotate_path():
 			rotating = false
 			return
 	else:
-		print(dir_angle)
-		print(enemy_.visual.rotation)
-		print(abs(dir_angle) - abs(enemy_.visual.rotation))
 		enemy_.visual.rotation = direction
 		return
 	pass

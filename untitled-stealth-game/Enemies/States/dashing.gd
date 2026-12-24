@@ -15,7 +15,6 @@ func enter_state() -> void:
 	Sfx.play_sound("enemyDash")
 	
 	enemy_.set_collision_mask_value(1, false)
-	enemy_.hitBox.disabled = false
 	
 	dashingTimer = Timer.new()
 	dashingTimer.set_wait_time(wait_time)
@@ -37,7 +36,6 @@ func timeout() -> void:
 	switch_to(Chasing)
 
 func exit_state() -> void:
-	enemy_.hitBox.disabled = true
 	enemy_.navigating = true
 	dashingTimer.queue_free()
 	enemy_.set_collision_mask_value(1, true)

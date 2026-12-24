@@ -137,6 +137,7 @@ position = Vector2(16, 0)
 shape = SubResource("CircleShape2D_wew43")
 
 [node name="visionCone" type="Area2D" parent="VisualContainer" unique_id=464785541]
+visible = false
 scale = Vector2(0.9999998, 0.9999999)
 collision_layer = 2
 collision_mask = 13

@@ -21,6 +21,7 @@ var has_items : bool = true
 @onready var camera : Camera2D = $Camera_Point/Camera2D
 @onready var camera_point : Marker2D = $Camera_Point
 
+@onready var hurtbox : CollisionShape2D = $Player_HurtBox/CollisionShape2D
 
 func _process(_delta):
 	camera_input_vector = Input.get_vector("input_camera_left", "input_camera_right", "input_camera_up", "input_camera_down")

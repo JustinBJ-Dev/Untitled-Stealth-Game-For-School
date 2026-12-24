@@ -39,7 +39,7 @@ door = NodePath("portal")
 metadata/_edit_lock_ = true
 
 [node name="player" parent="." unique_id=1967735014 instance=ExtResource("2_ov3ms")]
-position = Vector2(376, 356)
+position = Vector2(1448, 350)
 
 [node name="Enviroment" type="Node" parent="." unique_id=526495028]
 
@@ -158,6 +158,27 @@ shape = SubResource("RectangleShape2D_yqy6c")
 [node name="LightOccluder2D" type="LightOccluder2D" parent="Items/Item3" unique_id=5749751]
 occluder = SubResource("OccluderPolygon2D_p7o00")
 
+[node name="Item4" parent="Items" unique_id=1389595869 instance=ExtResource("8_a5t2a")]
+z_index = 0
+position = Vector2(1536, 704)
+collision_layer = 2052
+collision_mask = 74
+
+[node name="MeshInstance2D" parent="Items/Item4" index="0" unique_id=1045466954]
+position = Vector2(1.495523e-07, 1.335144e-05)
+scale = Vector2(16.018145, 80.00001)
+mesh = SubResource("QuadMesh_xiop4")
+
+[node name="CollisionShape2D" parent="Items/Item4" index="1" unique_id=1472827102]
+shape = SubResource("RectangleShape2D_xiop4")
+
+[node name="CollisionShape2D" parent="Items/Item4/HitBox" parent_id_path=PackedInt32Array(1389595869, 1654239027) index="0" unique_id=702062200]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_yqy6c")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Items/Item4" unique_id=1087651909]
+occluder = SubResource("OccluderPolygon2D_p7o00")
+
 [node name="Stars" type="Node" parent="." unique_id=1521828735]
 
 [node name="Star" parent="Stars" unique_id=1702600007 instance=ExtResource("9_t66nm")]
@@ -171,3 +192,4 @@ next_level = &"uid://b7ryndpyg3xnr"
 position = Vector2(2176, 320)
 
 [editable path="Items/Item3"]
+[editable path="Items/Item4"]

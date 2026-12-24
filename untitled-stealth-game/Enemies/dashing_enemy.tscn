@@ -47,6 +47,18 @@ state_machine = NodePath("StateMachine")
 tookhit_state = NodePath("StateMachine/TookHit")
 hitBox = NodePath("Visuals/HitBox")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1542579118]
+visible = false
+modulate = Color(1, 1, 0, 1)
+position = Vector2(8.000001, 0)
+scale = Vector2(1000, 1000)
+texture = ExtResource("7_vpsq7")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Sprite2D" unique_id=1113668114]
+position = Vector2(-0.008000001, 0)
+scale = Vector2(0.001, 0.001)
+color = Color(0.27569968, 0.27569968, 0.27569965, 1)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1860920870]
 shape = SubResource("CircleShape2D_p7o00")
 
@@ -151,7 +163,6 @@ collision_layer = 64
 collision_mask = 32
 script = ExtResource("9_efyi5")
 attackDamage = 2
-disabled = true
 metadata/_custom_type_script = "uid://dmhyvv3i0gwk4"
 metadata/_edit_lock_ = true
 
@@ -162,18 +173,12 @@ shape = SubResource("CircleShape2D_wew43")
 [node name="visionCone" type="Area2D" parent="Visuals" unique_id=464785541]
 scale = Vector2(0.9999998, 0.9999999)
 collision_layer = 2
-collision_mask = 13
+collision_mask = 2061
 metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Visuals/visionCone" unique_id=2138071926]
-polygon = PackedVector2Array(312.00006, -152.00002, 24.000006, -24.000004, 0, -56.000008, -40.000008, 0, 0, 56.000008, 24.000006, 24.000004, 312.00006, 152.00002, 368.0001, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1542579118]
 visible = false
-modulate = Color(1, 1, 0, 1)
-position = Vector2(8.000001, 0)
-scale = Vector2(1000, 1000)
-texture = ExtResource("7_vpsq7")
+polygon = PackedVector2Array(312.00006, -160.00002, 24.000006, -24.000004, 0, -56.000008, -40.000008, 0, 0, 56.000008, 24.000006, 24.000004, 312.00006, 160.00002, 368.0001, 0)
 
 [node name="Label" type="Label" parent="." unique_id=380862030]
 visible = false

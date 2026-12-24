@@ -57,6 +57,7 @@ func _ready() -> void:
 	visualTimer.timeout.connect(visualTimer_Timeout)
 
 func enter_state() -> void:
+	print("SSS")
 	enemy_.nav2d.target_position = enemy_.global_position
 	
 	line.modulate = Color(0.0, 0.431, 1.0)

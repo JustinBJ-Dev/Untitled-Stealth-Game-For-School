@@ -6,6 +6,8 @@ var navTimer : Timer
 var player_node : player
 var navigating : bool = true
 
+var player_last_seen : int = 0
+
 @export_category("Set Up Nodes")
 @export var nav2d : NavigationAgent2D
 @export var partol_path : Partol
@@ -33,6 +35,12 @@ func _physics_process(delta: float) -> void:
 	detect_player()
 	navigation(delta)
 	move_and_slide()
+
+func _process(delta: float) -> void:
+	if detecting_player():
+		player_last_seen = 0
+	else:
+		player_last_seen += 1
 
 func detect_player() -> void:
 	var colliding = []

@@ -25,6 +25,8 @@ func enter_state() -> void:
 	
 	direction = player_.playerDirection
 	player_.player_energy = 0
+	
+	player_.hurtbox.disabled = true
 	pass
 
 func physics_update(_delta: float) -> void:
@@ -40,4 +42,5 @@ func play_sound() -> void:
 	add_sibling(sound)
 
 func exit_state() -> void:
+	player_.hurtbox.disabled = false
 	dashingTimer.queue_free()
