@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://4qyg0ldvrsct" path="res://Enemies/States/shoot.gd" id="7_3hssh"]
 [ext_resource type="Script" uid="uid://1luamwpusv0q" path="res://Entitles/sound_area.gd" id="7_e7l4d"]
 [ext_resource type="PackedScene" uid="uid://cd7h7t1wkh2mo" path="res://Entitles/bullet.tscn" id="8_f62cg"]
+[ext_resource type="Texture2D" uid="uid://byf5bw461sa00" path="res://Art/question_mark.png" id="8_p33xi"]
+[ext_resource type="Texture2D" uid="uid://f70ivfka63ss" path="res://Art/exclaimation_point.png" id="10_4jx27"]
 [ext_resource type="Script" uid="uid://djd3qb3vcbyb1" path="res://Entitles/HurtBox.gd" id="12_2hev5"]
 [ext_resource type="Script" uid="uid://dmhyvv3i0gwk4" path="res://Entitles/HitBox.gd" id="14_royo3"]
 
@@ -36,7 +38,7 @@ height = 48.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_nep1i"]
 radius = 16.0
 
-[node name="ShooterEnemy" type="CharacterBody2D" unique_id=735272569 node_paths=PackedStringArray("nav2d", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "tookhit_state")]
+[node name="ShooterEnemy" type="CharacterBody2D" unique_id=735272569 node_paths=PackedStringArray("nav2d", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "tookhit_state", "hitBox", "emote")]
 collision_layer = 2
 collision_mask = 9
 script = ExtResource("1_djue5")
@@ -47,6 +49,8 @@ visual = NodePath("VisualContainer/Visuals")
 visual_container = NodePath("VisualContainer")
 state_machine = NodePath("StateMachine")
 tookhit_state = NodePath("StateMachine/TookHit")
+hitBox = NodePath("HitBox")
+emote = NodePath("emote")
 metadata/_custom_type_script = "uid://xieq3na4dp1i"
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1888699899]
@@ -120,6 +124,7 @@ enemy_speed = 150
 Chasing = NodePath("../Chasing")
 FollowPath = NodePath("../FollowPath")
 enemy_ = NodePath("../..")
+emote_texture = ExtResource("8_p33xi")
 metadata/_custom_type_script = "uid://b5lqognjyej6y"
 
 [node name="Chasing" type="Node" parent="StateMachine" unique_id=536443995 node_paths=PackedStringArray("detectionCast", "closeTo_Area", "Idle", "Dashing", "enemy_")]
@@ -133,6 +138,7 @@ closeTo_Distance = 576
 Idle = NodePath("../FollowPath")
 Dashing = NodePath("../Shooting")
 enemy_ = NodePath("../..")
+emote_texture = ExtResource("10_4jx27")
 metadata/_custom_type_script = "uid://bww1i0uvfgc1w"
 
 [node name="TookHit" type="Node" parent="StateMachine" unique_id=653266105 node_paths=PackedStringArray("visuals", "hitbox", "FollowPath", "enemy_")]
@@ -204,6 +210,9 @@ metadata/_edit_lock_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=720981325]
 position = Vector2(24, 0)
 shape = SubResource("CircleShape2D_nep1i")
+
+[node name="emote" type="Sprite2D" parent="." unique_id=755173638]
+position = Vector2(0, -40)
 
 [connection signal="heard_sound" from="SoundArea" to="StateMachine/FollowPath" method="heard_sound"]
 [connection signal="heard_sound" from="SoundArea" to="StateMachine/FollowSound" method="heard_sound"]

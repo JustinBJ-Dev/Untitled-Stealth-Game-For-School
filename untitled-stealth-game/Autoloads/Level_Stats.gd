@@ -9,3 +9,5 @@ var current_level : String
 var next_level : String
 
 var deaths : int = 0
+
+var extra : String

@@ -83,10 +83,14 @@ func look_around() -> void:
 
 func is_detecting_player() -> void:
 	if enemy_.is_detecting_player == true:
+		await get_tree().create_timer(1).timeout 
 		switch_to(Chasing)
 
 func heard_sound(sound : Sound) -> void:
-	target_point.global_position = sound.global_position
+	if current:
+		target_point.global_position = sound.global_position
+		switch_to(FollowPath)
+		switch_to(self)
 	pass
 
 func handle_path() -> void:

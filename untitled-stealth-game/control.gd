@@ -2,11 +2,13 @@ extends Control
 
 @export var name_label : Label
 @export var score_label : Label
+@export var extra_label : Label
 
 
 func _ready() -> void:
 	name_label.text = LevelStats.level_name
 	score_label.text = str(LevelStats.current_stars) + "/" + str(LevelStats.overall_stars)
+	extra_label.text = LevelStats.extra
 	pass # Replace with function body.
 
 

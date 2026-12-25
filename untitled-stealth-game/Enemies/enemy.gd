@@ -19,6 +19,7 @@ var player_last_seen : int = 0
 @export var state_machine : StateMachine
 @export var tookhit_state : State
 @export var hitBox : HitBox
+@export var emote : Sprite2D
 @export_category("Propertires")
 @export var visualRotation : float = 0
 @export var SPEED : int = 100
@@ -30,6 +31,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	$Label.text = str($StateMachine.active_state)
+	if $StateMachine.active_state is EnemyState:
+		var state: EnemyState = $StateMachine.active_state
+		if state != null:
+			emote.texture = state.emote_texture
 	
 	detection_cast.target_position = player_node.global_position - self.global_position
 	detect_player()

@@ -11,26 +11,40 @@ func _process(_delta: float) -> void:
 			pick_up()
 		else:
 			throw()
-	if Input.is_action_just_pressed("input_act"):
+	if Input.is_action_just_pressed("input_drop"):
 		if itemPickedUp:
 			drop()
 	pass
 
 func pick_up() -> void:
+	if itemPickedUp:
+		return
+		
+	var bodies_count: int = 0
+	var bodies: Dictionary
+	
 	for i in get_overlapping_bodies():
-		if i is Item:
-				i.pickUp_Point = pickUp_Point
-				i.pickedUp = true
-				itemPickedUp = true
-				item = i
-		pass
+		bodies_count += 1
+		bodies[i] = self.global_position.distance_to(i.global_position)
+	
+	if len(bodies) < 1:
+		return
+	bodies.sort()
+	
+	var selected = bodies.keys()[0]
+	
+	if selected is Item:
+		selected.pickUp_Point = pickUp_Point
+		selected.pickedUp = true
+		item = selected
+		itemPickedUp = true
+	
 
 func drop() -> void:
 	item.drop()
 	itemPickedUp = false
 
 func throw() -> void:
-	
 	item.throw()
 	itemPickedUp = false
 	pass

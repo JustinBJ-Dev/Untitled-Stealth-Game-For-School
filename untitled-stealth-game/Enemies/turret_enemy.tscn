@@ -33,7 +33,7 @@ height = 48.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_t5fij"]
 radius = 384.0
 
-[node name="turretEnemy" type="CharacterBody2D" unique_id=1369649150 node_paths=PackedStringArray("nav2d", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "tookhit_state")]
+[node name="turretEnemy" type="CharacterBody2D" unique_id=1369649150 node_paths=PackedStringArray("nav2d", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "tookhit_state", "emote")]
 collision_layer = 2
 collision_mask = 8
 script = ExtResource("1_a54xr")
@@ -44,6 +44,7 @@ visual = NodePath("VisualContainer/Visuals")
 visual_container = NodePath("VisualContainer")
 state_machine = NodePath("StateMachine")
 tookhit_state = NodePath("StateMachine/TookHit")
+emote = NodePath("emote")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1860920870]
 shape = SubResource("CircleShape2D_p7o00")
@@ -178,5 +179,8 @@ metadata/_custom_type_script = "uid://1luamwpusv0q"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SoundArea" unique_id=500448578]
 shape = SubResource("CircleShape2D_t5fij")
+
+[node name="emote" type="Sprite2D" parent="." unique_id=188744548]
+position = Vector2(0, -40)
 
 [connection signal="tookHit" from="HurtBox" to="." method="_on_hurt_box_took_hit"]

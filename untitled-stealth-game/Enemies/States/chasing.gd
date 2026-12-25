@@ -7,6 +7,7 @@ var dash_timer : Timer
 var chase_wait_time : int
 var can_not_chase : bool = false
 
+var start_count : int = 0
 
 var can_dash : bool = false
 
@@ -38,15 +39,7 @@ func _ready() -> void:
 	navTimer.timeout.connect(nav_timeout)
 
 func enter_state() -> void:
-	Sfx.play_sound("Alert")
 	
-	can_not_chase = false
-	chase_wait_time = chaseTime
-	
-	enemy_.SPEED = enemy_speed
-	enemy_.target = enemy_.player_node
-	enemy_.navigating = true
-	navTimer.start()
 	
 	dash_timer = Timer.new()
 	dash_timer.set_wait_time(dashing_timer_wait_time)
@@ -54,18 +47,25 @@ func enter_state() -> void:
 	dash_timer.timeout.connect(dash_timeout)
 	dash_timer.start()
 	
-	sound_timer = Timer.new()
-	sound_timer.set_wait_time(sound_timer_wait_time)
-	add_child(sound_timer)
-	sound_timer.timeout.connect(sound_timeout)
-	sound_timer.start()
-	
 	play_sound()
+	Sfx.play_sound("Alert")
+	enemy_.reset_velocity()
+	enemy_.navigating = false
+	await get_tree().create_timer(0.25).timeout
+	
+	enemy_.SPEED = enemy_speed
+	enemy_.target = enemy_.player_node
+	enemy_.navigating = true
+	navTimer.start()
+	
+	can_not_chase = false
+	chase_wait_time = chaseTime
 
 func physics_update(_delta: float) -> void:
 	enemy_.visual.look_at(enemy_.global_position + enemy_.velocity)
 	is_detecting_player()
 	handle_dash()
+	starting_chasing()
 
 func update(_delta: float) -> void:
 	if enemy_.is_detecting_player != true:
@@ -103,6 +103,14 @@ func is_detecting_player() -> void:
 func handle_path() -> void:
 	enemy_.target = enemy_.player_node
 
+func starting_chasing() -> void:
+	start_count += 1
+	if start_count > 50:
+		print(start_count)
+		return
+	else:
+		enemy_.reset_velocity()
+
 func nav_timeout() -> void:
 	enemy_.set_target()
 
@@ -115,9 +123,9 @@ func dash_timeout() -> void:
 	pass
 
 func exit_state() -> void:
+	start_count = 0
 	chase_wait_time = 0
 	can_dash = false
 	navTimer.stop()
 	
-	sound_timer.queue_free()
 	dash_timer.queue_free()

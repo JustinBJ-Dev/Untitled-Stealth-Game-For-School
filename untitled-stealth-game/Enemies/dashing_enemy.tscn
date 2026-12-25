@@ -7,9 +7,11 @@
 [ext_resource type="Script" uid="uid://bbpqrrw4ildsd" path="res://Enemies/States/follow_sound.gd" id="4_xn6gn"]
 [ext_resource type="Script" uid="uid://bpn6f4s1q8ar1" path="res://Enemies/States/dashing.gd" id="5_efyi5"]
 [ext_resource type="Texture2D" uid="uid://dusaa0rf14sqo" path="res://Lighting/spotlight.png" id="5_jg7vu"]
+[ext_resource type="Texture2D" uid="uid://byf5bw461sa00" path="res://Art/question_mark.png" id="5_u6npp"]
 [ext_resource type="Texture2D" uid="uid://d2kllw61p3vvr" path="res://Lighting/flashlight.png" id="6_4humj"]
 [ext_resource type="Script" uid="uid://q1amah0t1201" path="res://Enemies/States/took_hit.gd" id="7_rslcp"]
 [ext_resource type="Texture2D" uid="uid://bshvkkqg3lixw" path="res://square.png" id="7_vpsq7"]
+[ext_resource type="Texture2D" uid="uid://f70ivfka63ss" path="res://Art/exclaimation_point.png" id="8_8w3uh"]
 [ext_resource type="Script" uid="uid://dmhyvv3i0gwk4" path="res://Entitles/HitBox.gd" id="9_efyi5"]
 [ext_resource type="Script" uid="uid://djd3qb3vcbyb1" path="res://Entitles/HurtBox.gd" id="10_xn6gn"]
 [ext_resource type="Script" uid="uid://1luamwpusv0q" path="res://Entitles/sound_area.gd" id="13_k6jgc"]
@@ -34,7 +36,7 @@ height = 48.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_t5fij"]
 radius = 384.0
 
-[node name="dashingEnemy" type="CharacterBody2D" unique_id=1369649150 node_paths=PackedStringArray("nav2d", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "tookhit_state", "hitBox")]
+[node name="dashingEnemy" type="CharacterBody2D" unique_id=1369649150 node_paths=PackedStringArray("nav2d", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "tookhit_state", "hitBox", "emote")]
 collision_layer = 2
 collision_mask = 9
 script = ExtResource("1_ghv5c")
@@ -46,6 +48,7 @@ visual_container = NodePath("Visuals")
 state_machine = NodePath("StateMachine")
 tookhit_state = NodePath("StateMachine/TookHit")
 hitBox = NodePath("Visuals/HitBox")
+emote = NodePath("emote")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1542579118]
 visible = false
@@ -87,6 +90,7 @@ look_timer_wait_time = 1.0
 Chasing = NodePath("../Chasing")
 FollowPath = NodePath("../FollowPath")
 enemy_ = NodePath("../..")
+emote_texture = ExtResource("5_u6npp")
 metadata/_custom_type_script = "uid://bww1i0uvfgc1w"
 
 [node name="Chasing" type="Node" parent="StateMachine" unique_id=617698607 node_paths=PackedStringArray("detectionCast", "closeTo_Area", "Idle", "Dashing", "enemy_", "parent")]
@@ -94,18 +98,19 @@ script = ExtResource("3_55wc7")
 chaseTime = 250
 enemy_speed = 300
 naviagation_timer_wait_time = 0.05
-dashing_timer_wait_time = 0.25
+dashing_timer_wait_time = 0.5
 detectionCast = NodePath("../../detectionCast")
 closeTo_Area = NodePath("../../DashArea")
 Idle = NodePath("../FollowPath")
 Dashing = NodePath("../Dashing")
 enemy_ = NodePath("../..")
+emote_texture = ExtResource("8_8w3uh")
 parent = NodePath("../..")
 metadata/_custom_type_script = "uid://bww1i0uvfgc1w"
 
 [node name="Dashing" type="Node" parent="StateMachine" unique_id=239377256 node_paths=PackedStringArray("Idle", "Chasing", "enemy_")]
 script = ExtResource("5_efyi5")
-wait_time = 0.15
+wait_time = 0.75
 dashing_speed = 850
 Idle = NodePath("../FollowPath")
 Chasing = NodePath("../Chasing")
@@ -177,14 +182,17 @@ collision_mask = 2061
 metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Visuals/visionCone" unique_id=2138071926]
-polygon = PackedVector2Array(176.00005, -88.00001, 24.000006, -24.000004, 0, -40.000004, -24.000006, 0, 0, 40.000004, 24.000006, 24.000004, 168.00005, 88.00001, 192.00005, 0)
+polygon = PackedVector2Array(192.00005, -96.000015, 24.000006, -24.000004, 0, -40.000004, -24.000006, 0, 0, 40.000004, 24.000006, 24.000004, 192.00005, 96.000015, 232.00006, 0)
 
 [node name="Label" type="Label" parent="." unique_id=380862030]
-visible = false
 offset_left = -16.0
 offset_top = -40.0
 offset_right = 24.0
 offset_bottom = -17.0
+text = "sww"
+
+[node name="emote" type="Sprite2D" parent="." unique_id=1672056496]
+position = Vector2(0, -40)
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=265167126]
 collision_layer = 128
