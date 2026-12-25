@@ -3,11 +3,8 @@
 [ext_resource type="Script" uid="uid://c3xk3hlqktsre" path="res://levels/BaseLevel/base_level.gd" id="1_d102s"]
 [ext_resource type="PackedScene" uid="uid://b2huk5v86713o" path="res://Player/player.tscn" id="2_o1wt7"]
 [ext_resource type="TileSet" uid="uid://chsy7gjbm77rh" path="res://Art/playtest_tileset.tres" id="3_07qr6"]
-[ext_resource type="PackedScene" uid="uid://crefdijvsist3" path="res://Entitles/door.tscn" id="4_4ltgo"]
 [ext_resource type="PackedScene" uid="uid://bx4lanrha2tjt" path="res://Entitles/play_camera.tscn" id="5_j7aql"]
 [ext_resource type="Script" uid="uid://h4i2gpigi1o7" path="res://addons/Partol Points Plugin/Partol.gd" id="6_rcm0c"]
-[ext_resource type="PackedScene" uid="uid://cg6c87bmislur" path="res://Items/item.tscn" id="7_krka5"]
-[ext_resource type="PackedScene" uid="uid://b5hn5guoojx3x" path="res://Entitles/star.tscn" id="8_oabti"]
 [ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/portal.tscn" id="9_7kgle"]
 [ext_resource type="PackedScene" uid="uid://2oedjsfhg5ln" path="res://Entitles/key_area.tscn" id="10_43fkq"]
 
@@ -22,7 +19,6 @@ agent_radius = 24.0
 [node name="BaseLevel" type="Node2D" unique_id=532202032 node_paths=PackedStringArray("door")]
 script = ExtResource("1_d102s")
 door = NodePath("portal")
-NextScene = &"uid://bccm00g6m5xoe"
 metadata/_edit_lock_ = true
 
 [node name="player" parent="." unique_id=1967735014 instance=ExtResource("2_o1wt7")]
@@ -41,7 +37,7 @@ navigation_visibility_mode = 1
 metadata/_edit_lock_ = true
 
 [node name="Collision" type="TileMapLayer" parent="Enviroment" unique_id=1313902803 groups=["navigation_collision"]]
-tile_map_data = PackedByteArray("AAAAAAkAAAABAAIAAAABAAkAAAACAAIAAAACAAkAAAACAAAAAAADAAkAAAACAAAAAAAEAAkAAAACAAAAAAAFAAkAAAACAAIAAAAGAAkAAAACAAIAAAAHAAkAAAACAAIAAAAIAAkAAAACAAIAAAAJAAkAAAACAAIAAAAKAAkAAAACAAAAAAALAAkAAAACAAIAAAAMAAkAAAACAAAAAAANAAkAAAACAAIAAAAOAAkAAAACAAAAAAAPAAkAAAACAAIAAAAQAAkAAAACAAAAAAARAAkAAAADAAIAAAAAAAAAAAABAAAAAAARAAAAAAADAAAAAAAQAAAAAAACAAIAAAAPAAAAAAACAAAAAAAOAAAAAAACAAAAAAANAAAAAAACAAIAAAAFAAAAAAADAAIAAAAEAAAAAAACAAAAAAADAAAAAAACAAIAAAACAAAAAAACAAAAAAABAAAAAAACAAIAAAARAAgAAAADAAEAAAARAAcAAAADAAEAAAARAAYAAAADAAEAAAARAAQAAAABAAEAAAARAAMAAAADAAEAAAARAAIAAAADAAEAAAARAAEAAAADAAEAAAAAAAgAAAABAAEAAAAAAAcAAAADAAEAAAAAAAYAAAABAAEAAAAAAAUAAAABAAEAAAAAAAQAAAABAAEAAAAAAAMAAAABAAEAAAAAAAIAAAADAAEAAAAAAAEAAAADAAEAAAARAAUAAAABAAEAAAARAP7/AAADAAIAAAARAP3/AAABAAEAAAARAPz/AAADAAEAAAARAPv/AAADAAEAAAARAPr/AAADAAAAAAAAAP7/AAABAAIAAAABAP7/AAACAAAAAAACAP7/AAACAAIAAAADAP7/AAACAAAAAAAEAP7/AAACAAIAAAAFAP7/AAADAAAAAAALAP7/AAACAAIAAAAMAP7/AAACAAAAAAANAP7/AAACAAIAAAAOAP7/AAACAAAAAAAPAP7/AAACAAAAAAAQAP7/AAACAAAAAAAAAPr/AAABAAAAAAAAAPv/AAABAAEAAAAAAPz/AAABAAEAAAAAAP3/AAABAAEAAAAMAAAAAAACAAIAAAALAAAAAAACAAAAAAAKAP7/AAABAAAAAAAKAAAAAAABAAIAAAAKAP//AAABAAEAAAAFAP//AAADAAEAAAAQAPr/AAACAAIAAAAPAPr/AAACAAAAAAAOAPr/AAACAAAAAAANAPr/AAACAAIAAAAMAPr/AAACAAAAAAALAPr/AAACAAIAAAAKAPr/AAACAAIAAAAJAPr/AAACAAAAAAAIAPr/AAACAAIAAAAHAPr/AAACAAAAAAAGAPr/AAACAAAAAAAFAPr/AAACAAAAAAAEAPr/AAACAAAAAAADAPr/AAACAAIAAAACAPr/AAACAAAAAAABAPr/AAACAAIAAAADAP3/AAABAAEAAAAEAP3/AAABAAEAAAADAPv/AAABAAEAAAAEAPv/AAABAAEAAAACAPv/AAABAAEAAAACAP3/AAABAAEAAAALAP3/AAABAAEAAAALAPv/AAABAAEAAAA=")
+tile_map_data = PackedByteArray("AAAAAAkAAAABAAIAAAABAAkAAAACAAIAAAACAAkAAAACAAAAAAADAAkAAAACAAAAAAAEAAkAAAACAAAAAAAFAAkAAAACAAIAAAAGAAkAAAACAAIAAAAHAAkAAAACAAIAAAAIAAkAAAACAAIAAAAJAAkAAAACAAIAAAAKAAkAAAACAAAAAAALAAkAAAACAAIAAAAMAAkAAAACAAAAAAANAAkAAAACAAIAAAAOAAkAAAACAAAAAAAPAAkAAAACAAIAAAAQAAkAAAACAAAAAAARAAkAAAADAAIAAAAAAAAAAAABAAAAAAARAAAAAAADAAAAAAAQAAAAAAACAAIAAAAPAAAAAAACAAAAAAAOAAAAAAACAAAAAAANAAAAAAACAAIAAAAFAAAAAAADAAIAAAAEAAAAAAACAAAAAAADAAAAAAACAAIAAAACAAAAAAACAAAAAAABAAAAAAACAAIAAAARAAgAAAADAAEAAAARAAcAAAADAAEAAAARAAYAAAADAAEAAAARAAQAAAABAAEAAAARAAMAAAADAAEAAAARAAIAAAADAAEAAAARAAEAAAADAAEAAAAAAAgAAAABAAEAAAAAAAcAAAADAAEAAAAAAAYAAAABAAEAAAAAAAUAAAABAAEAAAAAAAQAAAABAAEAAAAAAAMAAAABAAEAAAAAAAIAAAADAAEAAAAAAAEAAAADAAEAAAARAAUAAAABAAEAAAAFAP7/AAABAAEAAAAMAAAAAAACAAIAAAALAAAAAAACAAAAAAAKAP7/AAABAAEAAAAKAAAAAAABAAIAAAAKAP//AAABAAEAAAAFAP//AAABAAEAAAAKAPr/AAADAAAAAAAJAPr/AAACAAAAAAAIAPr/AAACAAIAAAAHAPr/AAACAAAAAAAGAPr/AAACAAAAAAAFAPr/AAABAAAAAAAFAP3/AAABAAEAAAAFAPz/AAABAAEAAAAFAPv/AAABAAEAAAAKAP3/AAABAAEAAAAKAPz/AAABAAEAAAAKAPv/AAABAAEAAAA=")
 tile_set = ExtResource("3_07qr6")
 navigation_visibility_mode = 1
 metadata/_edit_lock_ = true
@@ -51,18 +47,6 @@ navigation_polygon = SubResource("NavigationPolygon_0rg8l")
 metadata/_edit_lock_ = true
 
 [node name="Doors" type="Node" parent="." unique_id=472769220]
-
-[node name="door" parent="Doors" unique_id=1555373872 instance=ExtResource("4_4ltgo")]
-position = Vector2(160, -224)
-
-[node name="door2" parent="Doors" unique_id=887598407 instance=ExtResource("4_4ltgo")]
-position = Vector2(224, -224)
-
-[node name="door3" parent="Doors" unique_id=1184385470 instance=ExtResource("4_4ltgo")]
-position = Vector2(288, -224)
-
-[node name="door4" parent="Doors" unique_id=581757611 instance=ExtResource("4_4ltgo")]
-position = Vector2(736, -224)
 
 [node name="Cameras" type="Node" parent="." unique_id=373032570]
 
@@ -82,20 +66,14 @@ metadata/_custom_type_script = "uid://h4i2gpigi1o7"
 
 [node name="Items" type="Node" parent="." unique_id=742975273]
 
-[node name="Item" parent="Items" unique_id=1206623203 instance=ExtResource("7_krka5")]
-position = Vector2(808, -224)
-
 [node name="Stars" type="Node" parent="." unique_id=1521828735]
 
-[node name="Star" parent="Stars" unique_id=1702600007 instance=ExtResource("8_oabti")]
-position = Vector2(104, -232)
-
 [node name="portal" parent="." unique_id=466779108 instance=ExtResource("9_7kgle")]
-position = Vector2(144, 104)
+position = Vector2(144, 264)
 next_level = &"uid://bj6cowe5swluh"
 
 [node name="portal2" parent="." unique_id=1160426693 instance=ExtResource("9_7kgle")]
-position = Vector2(904, 104)
+position = Vector2(904, 264)
 next_level = &"uid://bj6cowe5swluh"
 
 [node name="KeyArea" parent="." unique_id=79135221 instance=ExtResource("10_43fkq")]

@@ -89,8 +89,6 @@ func is_detecting_player() -> void:
 func heard_sound(sound : Sound) -> void:
 	if current:
 		target_point.global_position = sound.global_position
-		switch_to(FollowPath)
-		switch_to(self)
 	pass
 
 func handle_path() -> void:
