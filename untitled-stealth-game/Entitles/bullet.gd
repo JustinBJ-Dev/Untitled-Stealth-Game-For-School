@@ -26,7 +26,6 @@ func _on_body_entered(_body):
 func _on_area_entered(area):
 	if area.has_method("damage"):
 		area.damage(attack)
-		play_sound()
 		queue_free()
 
 func play_sound() -> void:

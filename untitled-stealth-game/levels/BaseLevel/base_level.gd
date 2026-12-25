@@ -1,5 +1,6 @@
 extends Node2D
 
+var stars_total : int = 0
 var stars_collected : int = 0
 var max_stars : int = 3
 var stars : Array
@@ -24,8 +25,10 @@ func _ready() -> void:
 	for i in get_all_children(self):
 		if i is Star:
 			stars.append(i)
-			LevelStats.overall_stars += 1
+			i.star_collected.connect(star_collected)
+			stars_total += 1
 		if i is Door:
+			i.levelFinished.connect(change_scene)
 			doors.append(i)
 		if i is Key:
 			keys.append(i)
@@ -42,5 +45,11 @@ func get_all_children(in_node, array := []):
 	return array
 
 
+func star_collected() -> void:
+	stars_collected += 1
+	pass
+
 func change_scene() -> void:
+	LevelStats.overall_stars += stars_total
+	LevelStats.current_stars += stars_collected
 	pass

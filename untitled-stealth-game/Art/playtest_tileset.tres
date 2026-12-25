@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://d062nalraokw3" path="res://Art/playtest_tilemap.png" id="1_0q6iq"]
 
+[sub_resource type="TileMapPattern" id="TileMapPattern_0q6iq"]
+tile_data = PackedInt32Array(65536, 65536, 0, 131072, 65536, 2, 1, 65536, 0, 65537, 196608, 2, 131073, 196608, 0, 196609, 65536, 2, 2, 196608, 0, 65538, 65536, 2, 131074, 65536, 0, 196610, 196608, 2, 65539, 196608, 0, 131075, 196608, 2)
+
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g2ycs"]
 polygon = PackedVector2Array(-16, -16, -16, 32, 16, 32, 16, 16, 32, 16, 32, -16)
 
@@ -106,3 +109,4 @@ terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_5y36v")
+pattern_0 = SubResource("TileMapPattern_0q6iq")

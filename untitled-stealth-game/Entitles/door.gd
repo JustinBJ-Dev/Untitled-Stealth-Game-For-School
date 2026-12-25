@@ -20,7 +20,7 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_pressed("input_act"):
 		if _determine_pickable():
-			lock_bar.value += 0.5
+			lock_bar.value += 0.35
 			lock_bar.visible = true
 	else:
 		lock_bar.value = 0

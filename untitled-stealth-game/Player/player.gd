@@ -23,6 +23,8 @@ var has_items : bool = true
 
 @onready var hurtbox : CollisionShape2D = $Player_HurtBox/CollisionShape2D
 
+signal death
+
 func _process(_delta):
 	camera_input_vector = Input.get_vector("input_camera_left", "input_camera_right", "input_camera_up", "input_camera_down")
 	
@@ -74,5 +76,6 @@ func take_damage(damage) -> void:
 
 func die() -> void:
 	print("Death")
+	emit_signal("death")
 	get_tree().call_deferred("reload_current_scene")
 	LevelStats.deaths += 1

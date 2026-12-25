@@ -35,8 +35,8 @@ height = 48.0
 radius = 384.0
 
 [node name="dashingEnemy" type="CharacterBody2D" unique_id=1369649150 node_paths=PackedStringArray("nav2d", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "tookhit_state", "hitBox")]
-collision_layer = 2050
-collision_mask = 2057
+collision_layer = 2
+collision_mask = 9
 script = ExtResource("1_ghv5c")
 nav2d = NodePath("NavigationAgent2D")
 detection_cast = NodePath("detectionCast")
@@ -91,8 +91,8 @@ metadata/_custom_type_script = "uid://bww1i0uvfgc1w"
 
 [node name="Chasing" type="Node" parent="StateMachine" unique_id=617698607 node_paths=PackedStringArray("detectionCast", "closeTo_Area", "Idle", "Dashing", "enemy_", "parent")]
 script = ExtResource("3_55wc7")
-chaseTime = 200
-enemy_speed = 350
+chaseTime = 250
+enemy_speed = 300
 naviagation_timer_wait_time = 0.05
 dashing_timer_wait_time = 0.25
 detectionCast = NodePath("../../detectionCast")
@@ -105,7 +105,7 @@ metadata/_custom_type_script = "uid://bww1i0uvfgc1w"
 
 [node name="Dashing" type="Node" parent="StateMachine" unique_id=239377256 node_paths=PackedStringArray("Idle", "Chasing", "enemy_")]
 script = ExtResource("5_efyi5")
-wait_time = 0.45
+wait_time = 0.15
 dashing_speed = 850
 Idle = NodePath("../FollowPath")
 Chasing = NodePath("../Chasing")
@@ -177,8 +177,7 @@ collision_mask = 2061
 metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Visuals/visionCone" unique_id=2138071926]
-visible = false
-polygon = PackedVector2Array(312.00006, -160.00002, 24.000006, -24.000004, 0, -56.000008, -40.000008, 0, 0, 56.000008, 24.000006, 24.000004, 312.00006, 160.00002, 368.0001, 0)
+polygon = PackedVector2Array(176.00005, -88.00001, 24.000006, -24.000004, 0, -40.000004, -24.000006, 0, 0, 40.000004, 24.000006, 24.000004, 168.00005, 88.00001, 192.00005, 0)
 
 [node name="Label" type="Label" parent="." unique_id=380862030]
 visible = false

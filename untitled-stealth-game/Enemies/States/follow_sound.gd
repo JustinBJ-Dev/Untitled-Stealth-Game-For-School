@@ -105,7 +105,8 @@ func lookTimeout() -> void:
 	switch_to(FollowPath)
 
 func interestTimeout() -> void:
-	switch_to(FollowPath)
+	if !at_point:
+		switch_to(FollowPath)
 
 func exit_state() -> void:
 	if rotation_tween:

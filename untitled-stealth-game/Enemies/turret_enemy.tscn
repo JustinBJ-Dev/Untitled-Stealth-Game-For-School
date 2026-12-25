@@ -24,7 +24,7 @@ radius = 96.0
 [sub_resource type="QuadMesh" id="QuadMesh_sk1xi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wew43"]
-radius = 8.0
+radius = 16.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hxrvi"]
 radius = 24.0
@@ -133,7 +133,7 @@ metadata/_custom_type_script = "uid://dmhyvv3i0gwk4"
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="VisualContainer/HitBox" unique_id=1365776044]
-position = Vector2(16, 0)
+position = Vector2(8, 0)
 shape = SubResource("CircleShape2D_wew43")
 
 [node name="visionCone" type="Area2D" parent="VisualContainer" unique_id=464785541]

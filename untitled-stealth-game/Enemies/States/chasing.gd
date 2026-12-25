@@ -72,6 +72,7 @@ func update(_delta: float) -> void:
 		chase_wait_time -= 1
 	else :
 		chase_wait_time = chaseTime
+		can_not_chase = false
 	
 	if chase_wait_time <= 0:
 		can_not_chase = true
@@ -106,6 +107,7 @@ func nav_timeout() -> void:
 	enemy_.set_target()
 
 func sound_timeout() -> void:
+	return
 	play_sound()
 
 func dash_timeout() -> void:

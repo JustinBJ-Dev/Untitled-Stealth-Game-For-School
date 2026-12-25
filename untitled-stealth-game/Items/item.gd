@@ -5,7 +5,9 @@ class_name Item extends CharacterBody2D
 
 @onready var hitbox : HitBox = $HitBox
 
-var health : int = 100
+@export var health : int = 3
+
+var _player : player
 
 var pickedUp : bool = false
 var pickUp_Point : Marker2D
@@ -17,6 +19,8 @@ var sound : Sound
 func _process(_delta: float) -> void:
 	if pickUp_Point == null:
 		pickUp_Point = get_tree().get_first_node_in_group("pick_up_point")
+	if _player == null:
+		_player = get_tree().get_first_node_in_group("player")
 
 func _physics_process(delta):
 	var collision = move_and_collide(velocity * delta)
@@ -46,15 +50,18 @@ func pickUp_logic():
 func collision_logic(collision):
 	if collision:
 		if !pickedUp && velocity.length() >= 150:
-			sound = Sound.new()
-			Sfx.play_sound('Wallhit')
-			sound.global_position = self.global_position
-			add_sibling(sound)
+			if collision is not enemy:
+				sound = Sound.new()
+				Sfx.play_sound('Wallhit')
+				sound.global_position = self.global_position
+				add_sibling(sound)
 		
 		if health < 0:
 			queue_free()
 		
 		velocity = velocity.bounce(collision.get_normal())
+		return
+	return
 
 func drop():
 	

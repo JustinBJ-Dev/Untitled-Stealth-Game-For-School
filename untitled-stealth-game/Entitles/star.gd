@@ -10,7 +10,6 @@ func _on_body_entered(body: Node2D) -> void:
 		Sfx.play_sound("Star")
 		play_sound()
 		star_collected.emit()
-		LevelStats.current_stars += 1
 		queue_free()
 		pass # Replace with function body.
 
