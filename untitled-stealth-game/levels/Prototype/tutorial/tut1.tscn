@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://h4i2gpigi1o7" path="res://addons/Partol Points Plugin/Partol.gd" id="6_fjjy3"]
 [ext_resource type="PackedScene" uid="uid://cg6c87bmislur" path="res://Items/item.tscn" id="7_vivnm"]
 [ext_resource type="PackedScene" uid="uid://dj6ebimynnh4o" path="res://Enemies/turret_enemy.tscn" id="7_wm5f4"]
-[ext_resource type="PackedScene" uid="uid://b5hn5guoojx3x" path="res://Entitles/star.tscn" id="8_a8xmm"]
 [ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/portal.tscn" id="9_1ejwt"]
 [ext_resource type="PackedScene" uid="uid://2oedjsfhg5ln" path="res://Entitles/key_area.tscn" id="10_4k71h"]
 
@@ -81,9 +80,6 @@ partol_path = NodePath("..")
 position = Vector2(1184, -16)
 
 [node name="Stars" type="Node" parent="." unique_id=1521828735]
-
-[node name="Star" parent="Stars" unique_id=1702600007 instance=ExtResource("8_a8xmm")]
-position = Vector2(576, 512)
 
 [node name="Portal" parent="." unique_id=466779108 instance=ExtResource("9_1ejwt")]
 position = Vector2(136, 312)

@@ -13,7 +13,6 @@ var sound : Sound
 
 
 func enter_state() -> void:
-	Sfx.play_sound("Dash")
 	
 	dashingTimer = Timer.new()
 	dashingTimer.set_wait_time(wait_time)
@@ -21,7 +20,6 @@ func enter_state() -> void:
 	dashingTimer.timeout.connect(timeout)
 	dashingTimer.start()
 	
-	play_sound()
 	
 	direction = player_.playerDirection
 	player_.player_energy = 0
@@ -41,4 +39,6 @@ func play_sound() -> void:
 	add_sibling(sound)
 
 func exit_state() -> void:
+	Sfx.play_sound("Dash")
+	play_sound()
 	dashingTimer.queue_free()

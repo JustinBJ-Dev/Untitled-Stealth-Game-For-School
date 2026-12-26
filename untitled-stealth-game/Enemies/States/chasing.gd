@@ -51,7 +51,7 @@ func enter_state() -> void:
 	Sfx.play_sound("Alert")
 	enemy_.reset_velocity()
 	enemy_.navigating = false
-	await get_tree().create_timer(0.25).timeout
+	await get_tree().create_timer(0.5).timeout
 	
 	enemy_.SPEED = enemy_speed
 	enemy_.target = enemy_.player_node
