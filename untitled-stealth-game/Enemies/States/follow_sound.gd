@@ -87,9 +87,9 @@ func is_detecting_player() -> void:
 		switch_to(Chasing)
 
 func heard_sound(sound : Sound) -> void:
-	print("SSSd")
+	#print("SSSd")
 	if current:
-		print("YEAAH")
+		#print("YEAAH")
 		target_point.global_position = sound.global_position
 	pass
 
@@ -97,7 +97,7 @@ func handle_path() -> void:
 	enemy_.target = target_point
 
 func navTimeout() -> void:
-	print("NAX")
+	#print("NAX")
 	handle_path()
 	enemy_.set_target()
 

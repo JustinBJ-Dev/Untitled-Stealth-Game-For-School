@@ -163,11 +163,15 @@ occluder = SubResource("OccluderPolygon2D_p7o00")
 [node name="Stars" type="Node" parent="." unique_id=1521828735]
 
 [node name="Star" parent="Stars" unique_id=1702600007 instance=ExtResource("9_t66nm")]
-position = Vector2(928, 372)
+position = Vector2(2176, 96)
+
+[node name="Star2" parent="Stars" unique_id=339529699 instance=ExtResource("9_t66nm")]
+position = Vector2(2176, 543)
 
 [node name="portal" parent="." unique_id=466779108 instance=ExtResource("10_4pgog")]
 position = Vector2(96, 312)
 next_level = &"uid://b7ryndpyg3xnr"
+extra_text = "Finished Tutorial"
 
 [node name="KeyArea" parent="." unique_id=79135221 instance=ExtResource("11_l6stq")]
 position = Vector2(2176, 320)

@@ -51,7 +51,6 @@ func enter_state() -> void:
 	Sfx.play_sound("Alert")
 	enemy_.reset_velocity()
 	enemy_.navigating = false
-	await get_tree().create_timer(0.5).timeout
 	
 	enemy_.SPEED = enemy_speed
 	enemy_.target = enemy_.player_node
@@ -93,9 +92,9 @@ func handle_dash() -> void:
 
 func is_detecting_player() -> void:
 	if enemy_.is_detecting_player != true:
-		print("LA")
+		#print("LA")
 		if can_not_chase == true:
-			print("AA")
+			#print("AA")
 			switch_to(Idle)
 	else:
 		return
@@ -106,7 +105,7 @@ func handle_path() -> void:
 func starting_chasing() -> void:
 	start_count += 1
 	if start_count > 50:
-		print(start_count)
+		#print(start_count)
 		return
 	else:
 		enemy_.reset_velocity()

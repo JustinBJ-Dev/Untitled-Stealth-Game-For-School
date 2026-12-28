@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxjl6ybb5dlkc" path="res://control.gd" id="1_y8e3c"]
 
-[node name="Control" type="Control" unique_id=1570706598 node_paths=PackedStringArray("name_label", "score_label")]
+[node name="Control" type="Control" unique_id=1570706598 node_paths=PackedStringArray("name_label", "score_label", "extra_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,6 +12,7 @@ grow_vertical = 2
 script = ExtResource("1_y8e3c")
 name_label = NodePath("VBoxContainer/LevelName")
 score_label = NodePath("VBoxContainer/Score")
+extra_label = NodePath("VBoxContainer/Extra Text")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=895998435]
 layout_mode = 1
