@@ -155,6 +155,7 @@ scale = Vector2(1000, 1000)
 texture = ExtResource("7_2x7a5")
 
 [node name="Label" type="Label" parent="." unique_id=380862030]
+visible = false
 offset_left = -16.0
 offset_top = -40.0
 offset_right = 24.0

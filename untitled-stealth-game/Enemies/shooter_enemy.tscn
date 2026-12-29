@@ -166,6 +166,7 @@ enemy_ = NodePath("../..")
 collision_mask = 2059
 
 [node name="Label" type="Label" parent="." unique_id=929816174]
+visible = false
 offset_left = -16.0
 offset_top = -40.0
 offset_right = 24.0

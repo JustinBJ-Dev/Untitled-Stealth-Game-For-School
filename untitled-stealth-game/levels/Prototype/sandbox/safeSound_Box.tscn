@@ -72,11 +72,11 @@ position = Vector2(224, 352)
 position = Vector2(1559, 352)
 
 [node name="door2" parent="Doors" unique_id=297847698 instance=ExtResource("4_5yjl3")]
-position = Vector2(736, 352)
+position = Vector2(1112, 288)
 scale = Vector2(1, 1.5)
 
 [node name="door3" parent="Doors" unique_id=144313270 instance=ExtResource("4_5yjl3")]
-position = Vector2(776, 352)
+position = Vector2(1136, 288)
 scale = Vector2(1, 1.5)
 
 [node name="door4" parent="Doors" unique_id=2097530603 instance=ExtResource("4_5yjl3")]
@@ -121,6 +121,10 @@ partol_path = NodePath("..")
 [node name="turretEnemy" parent="Partols/Partol" unique_id=635350698 instance=ExtResource("8_ov3ms")]
 position = Vector2(1584, 352)
 
+[node name="CollisionShape2D" parent="Partols/Partol/turretEnemy/HurtBox" parent_id_path=PackedInt32Array(635350698, 265167126) index="0" unique_id=1497547976]
+position = Vector2(-8, 0)
+scale = Vector2(2, 2)
+
 [node name="Partol2" type="Line2D" parent="Partols" unique_id=401462746]
 points = PackedVector2Array(2080, 96, 2080, 544, 2272, 544, 2272, 96)
 width = 5.0
@@ -135,7 +139,7 @@ partol_path = NodePath("..")
 [node name="Items" type="Node" parent="." unique_id=742975273]
 
 [node name="Item" parent="Items" unique_id=1206623203 instance=ExtResource("8_a5t2a")]
-position = Vector2(320, 448)
+position = Vector2(944, 320)
 
 [node name="Item2" parent="Items" unique_id=157868967 instance=ExtResource("8_a5t2a")]
 position = Vector2(1456, 346)
@@ -175,4 +179,5 @@ extra_text = "Finished Tutorial"
 [node name="KeyArea" parent="." unique_id=79135221 instance=ExtResource("11_l6stq")]
 position = Vector2(2176, 320)
 
+[editable path="Partols/Partol/turretEnemy"]
 [editable path="Items/Item3"]

@@ -185,6 +185,7 @@ metadata/_edit_lock_ = true
 polygon = PackedVector2Array(192.00005, -96.000015, 24.000006, -24.000004, 0, -40.000004, -24.000006, 0, 0, 40.000004, 24.000006, 24.000004, 192.00005, 96.000015, 232.00006, 0)
 
 [node name="Label" type="Label" parent="." unique_id=380862030]
+visible = false
 offset_left = -16.0
 offset_top = -40.0
 offset_right = 24.0
