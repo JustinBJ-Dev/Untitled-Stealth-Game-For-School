@@ -5,6 +5,7 @@
 [ext_resource type="TileSet" uid="uid://chsy7gjbm77rh" path="res://Art/playtest_tileset.tres" id="3_07qr6"]
 [ext_resource type="PackedScene" uid="uid://bx4lanrha2tjt" path="res://Entitles/play_camera.tscn" id="5_j7aql"]
 [ext_resource type="Script" uid="uid://h4i2gpigi1o7" path="res://addons/Partol Points Plugin/Partol.gd" id="6_rcm0c"]
+[ext_resource type="PackedScene" uid="uid://cg6c87bmislur" path="res://Items/item.tscn" id="8_k41il"]
 [ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/portal.tscn" id="9_7kgle"]
 [ext_resource type="PackedScene" uid="uid://2oedjsfhg5ln" path="res://Entitles/key_area.tscn" id="10_43fkq"]
 
@@ -78,3 +79,6 @@ next_level = &"uid://bj6cowe5swluh"
 
 [node name="KeyArea" parent="." unique_id=79135221 instance=ExtResource("10_43fkq")]
 position = Vector2(512, -296)
+
+[node name="Item" parent="." unique_id=1206623203 instance=ExtResource("8_k41il")]
+position = Vector2(552, 344)

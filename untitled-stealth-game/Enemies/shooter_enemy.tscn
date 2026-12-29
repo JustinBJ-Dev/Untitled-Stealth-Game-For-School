@@ -54,7 +54,6 @@ emote = NodePath("emote")
 metadata/_custom_type_script = "uid://xieq3na4dp1i"
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1888699899]
-debug_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1538901895]
 visible = false

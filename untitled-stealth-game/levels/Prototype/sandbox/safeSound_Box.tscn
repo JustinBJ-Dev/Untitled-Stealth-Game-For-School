@@ -126,7 +126,6 @@ points = PackedVector2Array(2080, 96, 2080, 544, 2272, 544, 2272, 96)
 width = 5.0
 default_color = Color(0, 1, 0, 1)
 script = ExtResource("6_0fdme")
-debug = true
 metadata/_custom_type_script = "uid://h4i2gpigi1o7"
 
 [node name="ShooterEnemy" parent="Partols/Partol2" unique_id=735272569 node_paths=PackedStringArray("partol_path") instance=ExtResource("9_88ml0")]
@@ -142,7 +141,7 @@ position = Vector2(320, 448)
 position = Vector2(1456, 346)
 
 [node name="Item3" parent="Items" unique_id=394382952 instance=ExtResource("8_a5t2a")]
-position = Vector2(1832, 480)
+position = Vector2(1800, 392)
 collision_layer = 2052
 
 [node name="MeshInstance2D" parent="Items/Item3" index="0" unique_id=1045466954]
