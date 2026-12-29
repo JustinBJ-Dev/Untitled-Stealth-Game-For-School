@@ -127,7 +127,6 @@ func heard_sound(_sound : Sound) -> void:
 
 func navTimeout():
 	_handle_path()
-	enemy_.set_target()
 
 func _handle_path() -> void:
 	if on_path:
@@ -135,7 +134,7 @@ func _handle_path() -> void:
 	else:
 		target_point.global_position = path_position
 	
-	enemy_.target = target_point
+	enemy_.set_target(target_point)
 
 func _is_detecting_player() -> void:
 	if enemy_.detecting_player():

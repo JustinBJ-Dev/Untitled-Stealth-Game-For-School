@@ -6,11 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://crefdijvsist3" path="res://Entitles/door.tscn" id="2_5tkv4"]
 [ext_resource type="Script" uid="uid://h4i2gpigi1o7" path="res://addons/Partol Points Plugin/Partol.gd" id="2_ppyta"]
 [ext_resource type="TileSet" uid="uid://b413unu3axh5k" path="res://Art/base_tile_set.tres" id="2_vbegm"]
-[ext_resource type="PackedScene" uid="uid://dxyt26p3vlbwj" path="res://Enemies/shooter_enemy.tscn" id="7_00tp4"]
+[ext_resource type="Script" uid="uid://xieq3na4dp1i" path="res://Enemies/enemy.gd" id="7_ajh0p"]
 [ext_resource type="PackedScene" uid="uid://cg6c87bmislur" path="res://Items/item.tscn" id="7_vbegm"]
-[ext_resource type="PackedScene" uid="uid://unfnr5bqlyaj" path="res://Enemies/dashing_enemy.tscn" id="8_77dp3"]
 [ext_resource type="PackedScene" uid="uid://b5hn5guoojx3x" path="res://Entitles/star.tscn" id="8_ehkex"]
+[ext_resource type="Script" uid="uid://blokt4d45eotq" path="res://StateMachine/StataMachine.gd" id="8_vc613"]
+[ext_resource type="Script" uid="uid://lhojxdmx2nkq" path="res://Enemies/States/base_chasing.gd" id="9_vc613"]
 [ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/portal.tscn" id="10_00tp4"]
+[ext_resource type="Texture2D" uid="uid://b1lytuelic1ml" path="res://icon.svg" id="10_ug056"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_37kl0"]
 vertices = PackedVector2Array(600, 40, 600, 104, 584, 104, 40, 40, 40, 616, 584, 536, 1112, 616, 680, 536, 1112, 40, 680, 104, 664, 40, 664, 104)
@@ -27,6 +29,9 @@ polygon = PackedVector2Array(608, 128, 648, 128, 648, 512, 608, 512)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p7o00"]
 size = Vector2(40, 384)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p7o00"]
+radius = 65.96969
 
 [sub_resource type="QuadMesh" id="QuadMesh_xiop4"]
 
@@ -98,13 +103,46 @@ debug = true
 metadata/_custom_type_script = "uid://h4i2gpigi1o7"
 metadata/_edit_lock_ = true
 
-[node name="ShooterEnemy" parent="Partol" unique_id=735272569 node_paths=PackedStringArray("partol_path") instance=ExtResource("7_00tp4")]
-position = Vector2(1008, 196)
+[node name="enemy" type="CharacterBody2D" parent="Partol" unique_id=965114525 node_paths=PackedStringArray("nav2d", "partol_path", "target", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "emote")]
+position = Vector2(184, 184)
+script = ExtResource("7_ajh0p")
+nav2d = NodePath("NavigationAgent2D")
 partol_path = NodePath("..")
+target = NodePath("../../player")
+detection_cast = NodePath("RayCast2D")
+detection_area = NodePath("Area2D")
+visual = NodePath("Sprite2D")
+visual_container = NodePath("Sprite2D")
+state_machine = NodePath("StateMachine")
+emote = NodePath("Sprite2D")
+metadata/_custom_type_script = "uid://xieq3na4dp1i"
 
-[node name="dashingEnemy" parent="Partol" unique_id=1369649150 node_paths=PackedStringArray("partol_path") instance=ExtResource("8_77dp3")]
-position = Vector2(688, 72)
-partol_path = NodePath("..")
+[node name="Area2D" type="Area2D" parent="Partol/enemy" unique_id=1320454349]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Partol/enemy/Area2D" unique_id=1136988555]
+shape = SubResource("CircleShape2D_p7o00")
+
+[node name="RayCast2D" type="RayCast2D" parent="Partol/enemy" unique_id=1321357057]
+
+[node name="StateMachine" type="Node" parent="Partol/enemy" unique_id=1483075146 node_paths=PackedStringArray("initail_state")]
+script = ExtResource("8_vc613")
+initail_state = NodePath("ChasingState")
+metadata/_custom_type_script = "uid://blokt4d45eotq"
+
+[node name="ChasingState" type="Node" parent="Partol/enemy/StateMachine" unique_id=281057667 node_paths=PackedStringArray("enemy_")]
+script = ExtResource("9_vc613")
+enemy_ = NodePath("../..")
+emote_texture = ExtResource("10_ug056")
+metadata/_custom_type_script = "uid://lhojxdmx2nkq"
+
+[node name="Sprite2D" type="Sprite2D" parent="Partol/enemy" unique_id=1949196968]
+texture = ExtResource("10_ug056")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Partol/enemy" unique_id=1412586610]
+shape = SubResource("CircleShape2D_p7o00")
+disabled = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Partol/enemy" unique_id=1778727881]
 
 [node name="Item" parent="." unique_id=1206623203 instance=ExtResource("7_vbegm")]
 position = Vector2(344, 240)

@@ -8,7 +8,8 @@ func _ready() -> void:
 	for child_state: State in get_children():
 		child_state.switch_state.connect(change_state)
 		child_state.possible_states.append_array(get_children())
-		
+	
+	await get_parent().ready
 	change_state(initail_state)
 
 func _process(delta):

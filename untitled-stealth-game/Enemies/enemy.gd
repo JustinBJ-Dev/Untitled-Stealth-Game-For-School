@@ -25,12 +25,17 @@ var player_last_seen : int = 0
 @export var SPEED : int = 100
 
 func _ready() -> void:
+	navTimer = Timer.new()
+	add_child(navTimer)
+	navTimer.timeout.connect(navTimeout)
+	navTimer.start()
+	
 	visual_container.global_rotation = deg_to_rad(visualRotation)
 	player_node = get_tree().get_first_node_in_group("player")
+	set_target(player_node)
 	
 
 func _physics_process(delta: float) -> void:
-	$Label.text = str($StateMachine.active_state)
 	if $StateMachine.active_state is EnemyState:
 		var state: EnemyState = $StateMachine.active_state
 		if state != null:
@@ -63,8 +68,8 @@ func detect_player() -> void:
 			#detection_cast.add_exception(collider)
 			#detection_cast.force_raycast_update()
 
-func set_target() -> void:
-		nav2d.target_position = target.global_position
+func set_target(node : Node2D) -> void:
+	target = node
 
 func detecting_player() -> bool:
 	return is_detecting_player
@@ -80,12 +85,16 @@ func navigation(_delta) -> void:
 	else:
 		return
 
-func navTimeout() -> void:
-	set_target()
+func set_navigation_time(time : float) -> void:
+	navTimer.wait_time = time
 
 func reset_velocity() -> void:
 	velocity = velocity * 0
 	pass
+
+func navTimeout() -> void:
+	print(nav2d.target_position == target.global_position)
+	nav2d.target_position = target.global_position
 
 func _on_hurt_box_took_hit(_hit: Attack) -> void:
 	state_machine.change_state(tookhit_state)
