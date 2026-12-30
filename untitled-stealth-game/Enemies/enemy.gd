@@ -93,7 +93,6 @@ func reset_velocity() -> void:
 	pass
 
 func navTimeout() -> void:
-	print(nav2d.target_position == target.global_position)
 	nav2d.target_position = target.global_position
 
 func _on_hurt_box_took_hit(_hit: Attack) -> void:

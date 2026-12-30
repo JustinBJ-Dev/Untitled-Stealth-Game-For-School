@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://lhojxdmx2nkq" path="res://Enemies/States/base_chasing.gd" id="9_vc613"]
 [ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/portal.tscn" id="10_00tp4"]
 [ext_resource type="Texture2D" uid="uid://b1lytuelic1ml" path="res://icon.svg" id="10_ug056"]
+[ext_resource type="Script" uid="uid://clg2u6fil3vwa" path="res://Enemies/States/base_partol.gd" id="11_ibhgl"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_37kl0"]
 vertices = PackedVector2Array(600, 40, 600, 104, 584, 104, 40, 40, 40, 616, 584, 536, 1112, 616, 680, 536, 1112, 40, 680, 104, 664, 40, 664, 104)
@@ -94,7 +95,7 @@ occluder = SubResource("OccluderPolygon2D_ppyta")
 position = Vector2(20, 192)
 shape = SubResource("RectangleShape2D_p7o00")
 
-[node name="Partol" type="Line2D" parent="." unique_id=1581658198]
+[node name="Around Block" type="Line2D" parent="." unique_id=1581658198]
 points = PackedVector2Array(1024, 192, 768, 192, 768, 576, 520, 576, 520, 192, 200, 192, 520, 192, 520, 576, 768, 576, 768, 192, 1024, 192)
 width = 5.0
 default_color = Color(0, 1, 0, 1)
@@ -103,11 +104,18 @@ debug = true
 metadata/_custom_type_script = "uid://h4i2gpigi1o7"
 metadata/_edit_lock_ = true
 
+[node name="Partol" type="Line2D" parent="." unique_id=1041546182]
+points = PackedVector2Array(192, 320, 192, 576)
+width = 5.0
+default_color = Color(0, 1, 0, 1)
+script = ExtResource("2_ppyta")
+metadata/_custom_type_script = "uid://h4i2gpigi1o7"
+
 [node name="enemy" type="CharacterBody2D" parent="Partol" unique_id=965114525 node_paths=PackedStringArray("nav2d", "partol_path", "target", "detection_cast", "detection_area", "visual", "visual_container", "state_machine", "emote")]
 position = Vector2(184, 184)
 script = ExtResource("7_ajh0p")
 nav2d = NodePath("NavigationAgent2D")
-partol_path = NodePath("..")
+partol_path = NodePath("../../Around Block")
 target = NodePath("../../player")
 detection_cast = NodePath("RayCast2D")
 detection_area = NodePath("Area2D")
@@ -126,7 +134,7 @@ shape = SubResource("CircleShape2D_p7o00")
 
 [node name="StateMachine" type="Node" parent="Partol/enemy" unique_id=1483075146 node_paths=PackedStringArray("initail_state")]
 script = ExtResource("8_vc613")
-initail_state = NodePath("ChasingState")
+initail_state = NodePath("PartolState")
 metadata/_custom_type_script = "uid://blokt4d45eotq"
 
 [node name="ChasingState" type="Node" parent="Partol/enemy/StateMachine" unique_id=281057667 node_paths=PackedStringArray("enemy_")]
@@ -134,6 +142,12 @@ script = ExtResource("9_vc613")
 enemy_ = NodePath("../..")
 emote_texture = ExtResource("10_ug056")
 metadata/_custom_type_script = "uid://lhojxdmx2nkq"
+
+[node name="PartolState" type="Node" parent="Partol/enemy/StateMachine" unique_id=648092120 node_paths=PackedStringArray("enemy_")]
+script = ExtResource("11_ibhgl")
+enemy_ = NodePath("../..")
+emote_texture = ExtResource("10_ug056")
+metadata/_custom_type_script = "uid://clg2u6fil3vwa"
 
 [node name="Sprite2D" type="Sprite2D" parent="Partol/enemy" unique_id=1949196968]
 texture = ExtResource("10_ug056")
