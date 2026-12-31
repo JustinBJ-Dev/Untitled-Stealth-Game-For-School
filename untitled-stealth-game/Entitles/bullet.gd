@@ -14,6 +14,7 @@ func _ready():
 func _process(delta):
 	timer += 1
 	self.translate(area_direction * SPEED * delta)
+	self.rotation = area_direction.angle()
 	
 	if timer > timer_Waittime:
 		queue_free()

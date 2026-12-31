@@ -7,31 +7,22 @@ var target_point : Marker2D
 var cooldownTimer : Timer
 
 
-var timer: int
+var timer: int = 0
 var shotsLeft: int = 0
 var canShoot : bool = false
 
-var direction
+var direction : Vector2
 @export_category("Shooting")
 @export_subgroup("Properties")
-@export var numberOf_Shots: int
-@export var timeBetween_Shots: int
-@export var cooldown_timer_wait_time : float = 2
-@export var shotDamage: float
 @export var on_enter_shoot : bool = false
-
-@export_subgroup("Blinking")
-@export var numberOf_blinks : int = 4
-@export var visual_timer_wait_time : float = 0.25
+@export var numberOf_Shots: int = 1 ## How many shots there are
+@export var timeBetween_Shots: int ## Time between each shot
+@export var cooldown_timer_wait_time : float = 2 ## Amount of time between each volly of shots
+@export var shotDamage: float ## The damage of shot does
 
 @export_subgroup("Nodes")
 @export var Bullet: PackedScene
-@export var shootingArea : Area2D
 
-@export_category("States")
-@export var Search : State
-
-var sound : Sound
 
 func _ready() -> void:
 	cooldownTimer = Timer.new()
@@ -44,21 +35,21 @@ func _ready() -> void:
 	
 
 func enter_state() -> void:
-	#print("SSS")
-	enemy_.set_target(target_point)
-	
-	enemy_point = enemy_.global_position
+	enemy_.set_target(enemy_)
 	target_point.global_position = enemy_.player_node.global_position
 	
 	shotsLeft = 0
 	canShoot = false
 	
-	if on_enter_shoot:
+	cooldownTimer.start()
+	
+	if on_enter_shoot: # When the state is entered shoot immediately
 		_enter_shoot()
 	pass
 
 func _enter_shoot() -> void:
 	shotsLeft = numberOf_Shots
+	timer = timeBetween_Shots + 1
 	canShoot = true
 	pass
 
@@ -66,38 +57,16 @@ func _enter_shoot() -> void:
 func update(_delta: float) -> void:
 	enemy_.visual.look_at(target_point.global_position)
 	
-	enemy_point = enemy_.global_position
-	target_point.global_position = enemy_.target.global_position
+	target_point.global_position = enemy_.player_node.global_position
 	
 	timer += 1
 	
 	enemy_.reset_velocity()
-	
-	
-	if enemy_.detection_cast.get_collider() != enemy_.player_node:
-		switch_to(Search)
-	
-	if shootingArea != null:
-		for i in shootingArea.get_overlapping_areas():
-			if i.is_in_group("player"):
-				return
-		
-		if enemy_.is_detecting_player == false:
-			if shootingArea != null:
-				for i in shootingArea.get_overlapping_areas():
-					if i.is_in_group("player"):
-						return
-					else:
-						switch_to(Search)
-	
-	if enemy_.is_detecting_player == false && shootingArea == null:
-		switch_to(Search)
-		return
 		
 	
 
 func physics_update(_delta: float) -> void:
-	direction = (target_point.global_position - enemy_point).normalized()
+	direction = (target_point.global_position - enemy_.global_position).normalized()
 	
 	if shotsLeft > 0 && canShoot == true:
 		if timer >= timeBetween_Shots:
@@ -115,19 +84,11 @@ func shoot() -> void:
 	temp.set("timer_Waittime", 100)
 	temp.set("global_position", enemy_.global_position)
 	temp.set("area_direction", direction)
-	temp.set("rotation", enemy_.visual.rotation + deg_to_rad(enemy_.visualRotation))
-	enemy_.add_sibling(temp)
-	
-	Sfx.play_sound("Shot")
-	play_sound()
-
-func play_sound() -> void:
-	sound = Sound.new()
-	sound.global_position = enemy_.global_position
-	add_sibling(sound)
+	enemy_.call_deferred("add_sibling", temp)
 
 func cooldownTimeout() -> void:
 	shotsLeft = numberOf_Shots
+	canShoot = true
 	pass
 
 

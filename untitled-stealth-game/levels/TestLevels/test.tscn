@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://doa055m0avsto" path="res://Enemies/States/base_shooting.gd" id="9_aowwi"]
 [ext_resource type="Script" uid="uid://lhojxdmx2nkq" path="res://Enemies/States/base_chasing.gd" id="9_vc613"]
 [ext_resource type="PackedScene" uid="uid://b06d0buy11qhi" path="res://Entitles/portal.tscn" id="10_00tp4"]
+[ext_resource type="PackedScene" uid="uid://cd7h7t1wkh2mo" path="res://Entitles/bullet.tscn" id="10_m6dq4"]
 [ext_resource type="Texture2D" uid="uid://b1lytuelic1ml" path="res://icon.svg" id="10_ug056"]
 [ext_resource type="Script" uid="uid://clg2u6fil3vwa" path="res://Enemies/States/base_partol.gd" id="11_ibhgl"]
 
@@ -72,7 +73,7 @@ position = Vector2(631, 72)
 scale = Vector2(1, 1.4000025)
 
 [node name="player" parent="." unique_id=1967735014 instance=ExtResource("1_37kl0")]
-position = Vector2(312, 160)
+position = Vector2(536, 576)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=11642355 groups=["navigation_collision"]]
 visible = false
@@ -140,6 +141,7 @@ metadata/_custom_type_script = "uid://blokt4d45eotq"
 
 [node name="ShootingState" type="Node" parent="Partol/enemy/StateMachine" unique_id=767663568 node_paths=PackedStringArray("enemy_")]
 script = ExtResource("9_aowwi")
+Bullet = ExtResource("10_m6dq4")
 enemy_ = NodePath("../..")
 emote_texture = ExtResource("10_ug056")
 metadata/_custom_type_script = "uid://doa055m0avsto"
