@@ -1,3 +1,4 @@
+class_name Projectile
 extends HitBox
 
 const SPEED: float = 1100.0

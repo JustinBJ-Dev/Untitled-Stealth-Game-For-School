@@ -141,6 +141,8 @@ metadata/_custom_type_script = "uid://blokt4d45eotq"
 
 [node name="ShootingState" type="Node" parent="Partol/enemy/StateMachine" unique_id=767663568 node_paths=PackedStringArray("enemy_")]
 script = ExtResource("9_aowwi")
+number_of_shots = 3
+time_between_shots = 10
 Bullet = ExtResource("10_m6dq4")
 enemy_ = NodePath("../..")
 emote_texture = ExtResource("10_ug056")
