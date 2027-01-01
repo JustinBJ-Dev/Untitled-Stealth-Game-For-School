@@ -1,14 +1,14 @@
 {
-  "2D": 228714.0,
+  "2D": 229674.0,
   "3D": 211.0,
   "ASSETLIB": 0.0,
-  "GAME": 96164.0,
+  "GAME": 96242.0,
   "SCRIPT": 17133.0,
   "current_screen": "2D",
-  "external_time": 1057172.0,
-  "idle_time": 285350.0,
+  "external_time": 1059105.0,
+  "idle_time": 285692.0,
   "idle_time_out": 3.0,
-  "project_time": 342226.0,
+  "project_time": 343264.0,
   "rest_time_enabled": false,
   "rest_time_value": 15.0
 }

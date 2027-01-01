@@ -93,13 +93,8 @@ func heard_sound(sound : Sound) -> void:
 		target_point.global_position = sound.global_position
 	pass
 
-func handle_path() -> void:
-	enemy_.target = target_point
-
 func navTimeout() -> void:
-	#print("NAX")
-	handle_path()
-	enemy_.set_target()
+	enemy_.set_target(target_point)
 
 func waitTimeout() -> void:
 	start_following = true
